@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   AlertTriangle, Bell, BookOpen, CalendarDays, CheckCircle2, Clock3, ClipboardList,
-  GraduationCap, Scan, LogOut, RefreshCw, ShieldCheck, UserRound, Eye, EyeOff, Menu, X
+  GraduationCap, Scan, LogOut, RefreshCw, ShieldCheck, Eye, EyeOff, Menu, X
 } from 'lucide-react';
 import { supabase } from './supabase';
 import * as db from './db';
@@ -375,7 +375,7 @@ export default function StudentAccountPortal({ onClose, onEnroll, onTakeAttendan
                studentName={String(profile.full_name || 'Student')}
              />
              {mobileSidebarOpen && <button type="button" className="cs-student-sidebar-overlay" aria-label="Close student navigation" onClick={() => setMobileSidebarOpen(false)} />}
-             <main className="cs-student-main-area min-w-0">
+             <div className="cs-student-main-area min-w-0">
                <header className="cs-student-topbar">
                  <div className="cs-student-topbar-left">
                    <button type="button" className="cs-student-menu-button" aria-label={mobileSidebarOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-controls="student-workspace-navigation" aria-expanded={mobileSidebarOpen} onClick={() => setMobileSidebarOpen(open => !open)}>
