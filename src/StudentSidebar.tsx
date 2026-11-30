@@ -9,6 +9,7 @@ import {
   LogOut,
 } from 'lucide-react';
 import './StudentSidebar.css';
+import type { LucideIcon } from 'lucide-react';
 
 export type StudentSection =
   | 'courses'
@@ -32,7 +33,7 @@ type StudentSidebarProps = {
 type NavigationItem = {
   id: StudentSection;
   label: string;
-  icon: React.ComponentType<{ size?: number; 'aria-hidden'?: boolean }>;
+  icon: LucideIcon;
 };
 
 type NavigationGroup = {
