@@ -19,7 +19,7 @@ type StudentOverviewProps = { profile:any; courses:any[]; attendance:any[]; atte
 function StudentAcademicOverview({profile,courses,attendance,attempts,unreadCount,onTakeAttendance,onOpenSection}:StudentOverviewProps) {
   const [transcript,setTranscript]=useState<any>(null);
   const [transcriptError,setTranscriptError]=useState('');
-  useEffect(()=>{let active=true;supabase.rpc('get_my_academic_transcript').then(({data,error})=>{if(!active)return;if(error)setTranscriptError(db.friendly(error));else setTranscript(data||null);}).catch(error=>{if(active)setTranscriptError(db.friendly(error));});return()=>{active=false;};},[]);
+  useEffect(()=>{let active=true;(async()=>{try{const {data,error}=await supabase.rpc('get_my_academic_transcript');if(!active)return;if(error)setTranscriptError(db.friendly(error));else setTranscript(data||null);}catch(error){if(active)setTranscriptError(db.friendly(error));}})();return()=>{active=false;};},[]);
   const rows:any[]=Array.isArray(transcript?.rows)?transcript.rows:[];
   const gradeable=rows.filter(row=>row.grade_point!=null&&Number(row.credit_units)>0);
   const policy=transcript?.settings?.repeat_policy||'latest_attempt';
