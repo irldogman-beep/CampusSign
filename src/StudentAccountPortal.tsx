@@ -468,7 +468,7 @@ export default function StudentAccountPortal({ onClose, onEnroll, onTakeAttendan
                </div>
              </section>}
                </div>
-             </main>
+             </div>
              </div>
            </>}
  
