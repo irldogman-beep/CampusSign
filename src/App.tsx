@@ -1568,7 +1568,14 @@ The request has NOT been rejected or approved. Check the student's official univ
             ))}
           </nav>
         </aside>
-        <div className="min-w-0 space-y-4">
+        <div className="cs-portal-content min-w-0 space-y-4">
+        <header className="cs-portal-page-heading">
+          <div className="cs-portal-breadcrumb">CampusSign <span>/</span> Staff portal <span>/</span> {({session:'Session & QR',roster:'Attendance',registry:'Student roster',assessments:'CA & results',requests:'Requests'} as Record<string,string>)[adminTab] || 'Workspace'}</div>
+          <div className="cs-portal-heading-row"><div>
+            <h2>{({session:'Teaching dashboard',roster:'Attendance management',registry:'Student roster',assessments:'CA & results',requests:'Student requests'} as Record<string,string>)[adminTab] || 'Teaching workspace'}</h2>
+            <p>{({session:'Start and manage class sessions, share attendance QR codes and monitor course activity.',roster:'Review attendance records for your assigned courses.',registry:'Find students, review enrolment and manage face verification.',assessments:'Manage continuous assessment, examinations and published results.',requests:'Review course enrolment and student requests.'} as Record<string,string>)[adminTab] || 'Manage your teaching activities from one place.'}</p>
+          </div><span className="cs-portal-page-context">Staff portal</span></div>
+        </header>
         {adminTab === 'session' && <>
       {adminTab === 'session' && <>
       {/* QUICK STATUS OVERVIEW */}
