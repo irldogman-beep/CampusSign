@@ -103,7 +103,7 @@ export default function StudentSidebar({
                   >
                     <Icon size={17} aria-hidden />
                     <span className="cs-student-sidebar__item-label">{label}</span>
-                    {typeof count === 'number' && (
+                    {typeof count === 'number' && count > 0 && (
                       <span className="cs-student-sidebar__count" aria-label={`${count} ${label.toLowerCase()}`}>
                         {count}
                       </span>
