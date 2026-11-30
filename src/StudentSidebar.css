@@ -592,3 +592,16 @@ body:has(.cs-student-sidebar.is-open) { overflow: hidden; }
   color: #f3f4f6;
   background: #1c222b;
 }
+
+
+/* Scoped student sidebar contrast and legibility fixes. Preserve the restored layout rules above. */
+.cs-student-sidebar__group-label {
+  color: #cbd5e1;
+  font-size: 11px;
+}
+.cs-student-sidebar__identity-copy strong,
+.cs-student-sidebar__identity-copy span {
+  color: #f1f5f9;
+  font-size: 11px;
+}
+.cs-student-sidebar__eyebrow { color: #cbd5e1; font-size: 11px; }
