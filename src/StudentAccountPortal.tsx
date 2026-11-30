@@ -347,7 +347,14 @@ export default function StudentAccountPortal({ onClose, onEnroll, onTakeAttendan
                ))}
              </nav>
                </aside>
-               <div className="min-w-0 space-y-4">
+               <div className="cs-portal-content min-w-0 space-y-4">
+             <header className="cs-portal-page-heading">
+               <div className="cs-portal-breadcrumb">CampusSign <span>/</span> Student portal <span>/</span> {({courses:'My courses',attempts:'Course attempts',results:'Results',attendance:'Attendance',requests:'Course requests',inbox:'Inbox',profile:'My profile'} as Record<string,string>)[activeSection] || 'Overview'}</div>
+               <div className="cs-portal-heading-row"><div>
+                 <h2>{({courses:'My academic dashboard',attempts:'Course attempts & carryovers',results:'My results',attendance:'Attendance history',requests:'Course enrolment requests',inbox:'Messages & notifications',profile:'Student profile'} as Record<string,string>)[activeSection] || 'Student workspace'}</h2>
+                 <p>{({courses:'A summary of your courses, account status and student activity.',attempts:'Track your academic attempts and outstanding carryover courses.',results:'Review published grades and your academic performance.',attendance:'Review and filter your verified class attendance.',requests:'Track the status of your course registration requests.',inbox:'Stay up to date with messages from your institution.',profile:'View your student information and submit account requests.'} as Record<string,string>)[activeSection] || 'Your university information in one place.'}</p>
+               </div><span className="cs-portal-page-context">Student portal</span></div>
+             </header>
 
              {activeSection==='courses' && <div className="rounded-2xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50/70 dark:bg-emerald-950/20 p-4 sm:p-5 space-y-3">
                <div className="flex flex-wrap items-start justify-between gap-2"><div><p className="text-[10px] uppercase tracking-[.16em] font-black text-emerald-700 dark:text-emerald-300">Academic record</p><h3 className="text-base font-extrabold text-slate-900 dark:text-white mt-1">Account overview</h3><p className="text-[11px] text-slate-600 dark:text-slate-300 mt-1">{profile.department || 'Department not assigned'} · {profile.level || 'Level not set'}</p></div><span className="rounded-full px-3 py-1.5 text-[10px] font-extrabold bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">Account approved</span></div>
