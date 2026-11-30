@@ -1545,7 +1545,7 @@ body {
   .campus-app-shell .cs-student-account > .space-y-4 { width: 100%; }
   .campus-app-shell .cs-portal-page-heading { border-radius: 8px !important; }
 }
-@media (max-width: 1023px) {
+@media (max-width: 900px) {
   .cs-student-overview-grid, .cs-student-overview-grid.two { grid-template-columns: minmax(0,1fr); }
 }
 @media (max-width: 640px) {
@@ -1637,3 +1637,14 @@ body {
   .campus-app-shell .cs-student-sidebar,
   .campus-app-shell .cs-student-sidebar__item { transition: none; }
 }
+
+.campus-app-shell .cs-student-meta span,
+.campus-app-shell .cs-student-recent-row strong,
+.campus-app-shell .cs-student-recent-row em,
+.campus-app-shell .cs-panel-heading button,
+.campus-app-shell .cs-student-panel-footer button,
+.campus-app-shell .cs-student-cgpa button,
+.campus-app-shell .cs-student-inbox-card button { font-size: 11px; }
+.campus-app-shell .cs-student-topbar-title p { color: var(--cs-color-text); }
+.campus-app-shell .cs-student-signout-button { border-color: var(--cs-color-border); color: var(--cs-color-accent); background: var(--cs-color-surface); }
+.campus-app-shell.dark .cs-student-signout-button { border-color: var(--cs-color-border); color: #ffb8bf; background: var(--cs-color-surface); }
