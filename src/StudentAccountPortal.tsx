@@ -461,7 +461,7 @@ export default function StudentAccountPortal({ onClose, onEnroll, onTakeAttendan
                          <option value="">Choose new department</option>{departments.filter(d=>d.name!==profile.department).map(d=><option key={d.id} value={d.name}>{d.name}</option>)}
                        </select>
                        <textarea required minLength={10} maxLength={500} rows={3} value={rerollReason} onChange={e=>setRerollReason(e.target.value)} placeholder="Tell us why you need to change department (10–500 characters)" className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-3 text-xs resize-y"/>
-                       <button type="submit" disabled={busy||!rerollDepartment||rerollReason.trim().length<10} className="w-full rounded-xl border border-emerald-800 text-emerald-800 dark:text-emerald-300 px-4 py-3 text-xs font-bold disabled:opacity-50">Request department change</button>
+             </main>
                      </form>
                    </>
                  )}
