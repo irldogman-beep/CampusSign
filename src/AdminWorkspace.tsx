@@ -594,8 +594,15 @@ export default function AdminWorkspace({ activeStaff, onLogout }: any) {
             Choose a section to manage that part of CampusSign.
           </div>
         </aside>
-        <section className="min-w-0 space-y-4">
-
+        <section className="cs-portal-content min-w-0 space-y-4">
+      <header className="cs-portal-page-heading">
+        <div className="cs-portal-breadcrumb">CampusSign <span>/</span> Administration <span>/</span> {({ overview: 'Overview', academic: 'Academic catalogue', 'academic-setup': 'Academic structure', assessments: 'CA & examinations', lecturers: 'Lecturers', enrolments: 'Enrolments', 'student-accounts': 'Student accounts', monitoring: 'Attendance & sessions', announcements: 'Announcements', audit: 'Audit history', branding: 'Branding studio' } as Record<string,string>)[tab] || 'Workspace'}</div>
+        <div className="cs-portal-heading-row">
+          <div><h2>{({ overview: 'Dashboard overview', academic: 'Academic catalogue', 'academic-setup': 'Academic structure', assessments: 'Assessment oversight', lecturers: 'Lecturer management', enrolments: 'Course enrolments', 'student-accounts': 'Student accounts', monitoring: 'Attendance & sessions', announcements: 'Announcements', audit: 'Audit history', branding: 'Branding studio' } as Record<string,string>)[tab] || 'Administration'}</h2>
+          <p>{sectionGuidance[tab] || 'Manage your institution from one workspace.'}</p></div>
+          <span className="cs-portal-page-context">Administration</span>
+        </div>
+      </header>
 
       <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 px-4 py-3 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300"><strong className="text-slate-800 dark:text-slate-100">{({ overview: 'Overview', academic: 'Academic catalogue', 'academic-setup': 'Academic structure', assessments: 'CA & examinations', lecturers: 'Lecturers', enrolments: 'Enrolments', 'student-accounts': 'Student accounts', monitoring: 'Attendance & sessions', announcements: 'Announcements', audit: 'Audit history', branding: 'Branding studio' } as Record<string,string>)[tab] || 'Admin workspace'}:</strong> {' '}{sectionGuidance[tab] || 'Choose a section to manage the institution.'}</div>
 
