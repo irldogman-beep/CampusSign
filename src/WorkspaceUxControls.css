@@ -78,3 +78,19 @@ body.cs-workspace-scroll-locked { overflow:hidden; }
   .cs-student-account .cs-student-sidebar,
   .cs-admin-workspace .cs-workspace-sidebar { transition:none; }
 }
+
+/* Keep the desktop Admin rail full-height and flush to the viewport edge. */
+@media (min-width:1024px) {
+  .cs-admin-workspace .cs-workspace-sidebar {
+    position:fixed !important; top:0 !important; bottom:0 !important; left:0 !important; right:auto !important;
+    height:100dvh !important; max-height:100dvh !important; margin:0 !important;
+    overflow-x:hidden !important; overflow-y:auto !important; overscroll-behavior:contain;
+    border-radius:0 !important;
+  }
+  .cs-student-topbar .cs-workspace-controls { position:relative; z-index:1202; }
+  .cs-student-account .cs-student-sidebar { z-index:1203 !important; }
+}
+@media (max-width:1023px) {
+  .cs-student-topbar .cs-workspace-controls { position:relative; z-index:1202; }
+  .cs-student-account .cs-student-sidebar { z-index:1203 !important; }
+}
