@@ -6,6 +6,7 @@ import {
 import { supabase } from './supabase';
 import * as db from './db';
 import StudentSidebar from './StudentSidebar';
+import WorkspaceUxControls from './WorkspaceUxControls';
 const StudentResults = React.lazy(() => import('./StudentResults'));
 
 type Props = {
@@ -71,7 +72,6 @@ export default function StudentAccountPortal({ onClose, onEnroll, onTakeAttendan
   const [notice, setNotice] = useState('');
   const [expandedNotification, setExpandedNotification] = useState<string | null>(null);
   const [activeSection, setActiveSection] = useState<'courses' | 'attempts' | 'results' | 'attendance' | 'requests' | 'inbox' | 'profile'>('courses');
-  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [attendanceCourseFilter, setAttendanceCourseFilter] = useState('');
   const [attendanceDateFilter, setAttendanceDateFilter] = useState('');
   const [rerollStatus, setRerollStatus] = useState<any>(null);
@@ -257,7 +257,6 @@ export default function StudentAccountPortal({ onClose, onEnroll, onTakeAttendan
   };
 
   const signOut = async () => {
-    setMobileSidebarOpen(false);
     setBusy(true);
     try {
       const { error: signOutError } = await supabase.auth.signOut();
@@ -287,15 +286,6 @@ export default function StudentAccountPortal({ onClose, onEnroll, onTakeAttendan
     (!attendanceDateFilter || String(row.created_at || '').slice(0, 10) === attendanceDateFilter)
   );
   const isSignedIn = !!profile;
-
-  useEffect(() => {
-    if (!mobileSidebarOpen) return;
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMobileSidebarOpen(false);
-    };
-    window.addEventListener('keydown', closeOnEscape);
-    return () => window.removeEventListener('keydown', closeOnEscape);
-  }, [mobileSidebarOpen]);
 
   return (
     <div className="cs-student-account max-w-5xl mx-auto space-y-4 sm:space-y-5 page-enter px-0.5">
@@ -361,20 +351,17 @@ export default function StudentAccountPortal({ onClose, onEnroll, onTakeAttendan
           {profile.status==='approved' && <>
              <div className="cs-workspace-layout-shell">
              <StudentSidebar
-               mobileOpen={mobileSidebarOpen}
+               mobileOpen={false}
                activeSection={activeSection}
-               onNavigate={(section) => { setActiveSection(section); setMobileSidebarOpen(false); }}
+               onNavigate={(section) => { setActiveSection(section); }}
                counts={{ inbox: unreadCount, requests: enrollmentRequests.filter(r => r.status === 'pending').length }}
                institutionName={String(branding?.institution_name && branding.institution_name !== branding?.brand_name ? branding.institution_name : 'Student workspace')}
                studentName={String(profile.full_name || 'Student')}
              />
-             {mobileSidebarOpen && <button type="button" className="cs-student-sidebar-overlay" aria-label="Close student navigation" onClick={() => setMobileSidebarOpen(false)} />}
              <div className="cs-student-main-area min-w-0">
                <header className="cs-student-topbar">
                  <div className="cs-student-topbar-left">
-                   <button type="button" className="cs-student-menu-button" aria-label={mobileSidebarOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-controls="student-workspace-navigation" aria-expanded={mobileSidebarOpen} onClick={() => setMobileSidebarOpen(open => !open)}>
-                     {mobileSidebarOpen ? <X size={18} aria-hidden /> : <Menu size={18} aria-hidden />}
-                   </button>
+                   <WorkspaceUxControls drawerId="student-workspace-navigation" label="Student workspace navigation" />
                    <div className="cs-student-topbar-title">
                      <p>{branding?.brand_name || 'CampusSign'}</p>
                      <h2>{({courses:'My academic dashboard',attempts:'Course attempts & carryovers',results:'My results',attendance:'Attendance history',requests:'Course enrolment requests',inbox:'Messages & notifications',profile:'Student profile'} as Record<string,string>)[activeSection] || 'Student workspace'}</h2>
