@@ -24,7 +24,13 @@ export default function WorkspaceUxControls({
     }
   }, []);
 
-  const getShell = () => anchorRef.current?.closest<HTMLElement>('.cs-workspace-layout-shell') ?? null;
+  const getShell = () => {
+    const anchor = anchorRef.current;
+    const directShell = anchor?.closest<HTMLElement>('.cs-workspace-layout-shell');
+    if (directShell) return directShell;
+    const host = anchor?.closest<HTMLElement>('.cs-admin-workspace, .cs-student-account');
+    return host?.querySelector<HTMLElement>('.cs-workspace-layout-shell') ?? null;
+  };
 
   useEffect(() => {
     const shell = getShell();
