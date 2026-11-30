@@ -1458,3 +1458,114 @@ body {
   .campus-app-shell .cs-workspace-sidebar h2 { color: #fff !important; }
   .campus-app-shell .cs-workspace-sidebar p { color: #b8bdc4; }
 }
+
+
+/* Dashboard composition pass: replace the stacked student summary with an academic portal dashboard. */
+.cs-student-account:has(.cs-workspace-layout-shell) > .space-y-4 > div.flex.justify-end,
+.cs-student-account:has(.cs-workspace-layout-shell) > .space-y-4 > section.px-1 { display: none !important; }
+.cs-student-dashboard-v2 { min-width: 0; }
+.cs-student-identity-panel {
+  display: flex; align-items: center; gap: 16px; min-width: 0;
+  padding: 18px 20px; border: 1px solid var(--cs-line); border-radius: 12px;
+  background: var(--cs-surface); box-shadow: var(--cs-shadow);
+}
+.cs-student-avatar {
+  width: 58px; height: 58px; flex: 0 0 58px; display: grid; place-items: center;
+  border-radius: 50%; color: #fff; background: #30343b; font-size: 18px; font-weight: 850;
+  border: 3px solid #e7eaee;
+}
+.cs-panel-kicker { color: #87909a; font-size: 9px; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+.cs-student-identity-panel h3 { margin-top: 3px; color: var(--cs-ink); font-size: 18px; font-weight: 850; }
+.cs-student-identity-panel p:not(.cs-panel-kicker) { margin-top: 3px; color: var(--cs-muted); font-size: 11px; }
+.cs-student-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.cs-student-meta span { padding: 4px 8px; border-radius: 6px; color: #64717c; background: #f0f3f5; font-size: 9px; font-weight: 750; }
+.cs-student-meta span.is-warning { color: #925c08; background: #fff3d8; }
+.cs-student-primary-action {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: 0 0 auto;
+  min-height: 40px; padding: 10px 14px; border: 1px solid #0a3048; border-radius: 9px;
+  color: #fff; background: #082f49; font-size: 11px; font-weight: 800;
+}
+.cs-student-overview-grid { display: grid; grid-template-columns: minmax(0,1.45fr) minmax(255px,.85fr); gap: 15px; }
+.cs-student-overview-grid.two { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.cs-student-panel, .cs-student-cgpa {
+  min-width: 0; padding: 17px 18px; border: 1px solid var(--cs-line);
+  border-radius: 11px; background: var(--cs-surface); box-shadow: var(--cs-shadow);
+}
+.cs-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.cs-panel-heading h3, .cs-student-inbox-card h3 { margin-top: 3px; color: var(--cs-ink); font-size: 14px; font-weight: 850; }
+.cs-panel-heading > span { color: var(--cs-muted); font-size: 9px; }
+.cs-panel-heading button, .cs-student-panel-footer button, .cs-student-cgpa button, .cs-student-inbox-card button {
+  display: inline-flex; align-items: center; gap: 5px; color: #315d7a; font-size: 10px; font-weight: 800;
+}
+.cs-student-stats { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; }
+.cs-student-stats > div { min-width: 0; min-height: 75px; padding: 11px 10px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 9px; background: #f2f5f6; }
+.cs-student-stats > div.positive { color: #28784f; background: #eaf7ef; }
+.cs-student-stats > div.warning { color: #9a5b26; background: #fbf0e9; }
+.cs-student-stats span { color: #7b858e; font-size: 9px; line-height: 1.35; }
+.cs-student-stats strong { color: #202b36; font-size: 21px; font-weight: 900; }
+.cs-student-stats .positive strong { color: #28784f; }
+.cs-student-stats .warning strong { color: #9a5b26; }
+.cs-student-panel-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 15px; padding-top: 12px; border-top: 1px solid var(--cs-line); color: var(--cs-muted); font-size: 10px; }
+.cs-student-cgpa { display: flex; flex-direction: column; justify-content: center; min-height: 184px; }
+.cs-student-cgpa > strong { margin-top: 8px; color: var(--cs-ink); font-size: clamp(38px,4vw,54px); line-height: 1; font-weight: 900; letter-spacing: -.055em; }
+.cs-student-cgpa > span, .cs-student-cgpa small { margin-top: 7px; color: var(--cs-muted); font-size: 10px; }
+.cs-student-cgpa small.error { color: #be3341; }
+.cs-student-cgpa button { margin-top: 15px; align-self: flex-start; }
+.cs-student-chart { display: grid; gap: 13px; padding: 8px 0 3px; }
+.cs-student-chart-row { display: grid; grid-template-columns: minmax(75px,.85fr) minmax(0,2fr) 36px; align-items: center; gap: 9px; }
+.cs-student-chart-row > span { overflow: hidden; color: var(--cs-muted); font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.cs-student-chart-row > div { height: 9px; overflow: hidden; border-radius: 20px; background: #edf0f2; }
+.cs-student-chart-row > div i { display: block; height: 100%; border-radius: inherit; background: #3a454f; }
+.cs-student-chart-row > strong { color: var(--cs-ink); font-size: 10px; text-align: right; }
+.cs-student-chart-empty { min-height: 112px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #88929c; text-align: center; }
+.cs-student-chart-empty p { color: var(--cs-ink); font-size: 11px; font-weight: 800; }
+.cs-student-chart-empty span { margin-top: 4px; color: var(--cs-muted); font-size: 10px; }
+.cs-student-attendance-count { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; padding: 10px; border-radius: 8px; background: #f3f5f6; }
+.cs-student-attendance-count strong { color: var(--cs-ink); font-size: 24px; font-weight: 900; }
+.cs-student-attendance-count span { color: var(--cs-muted); font-size: 10px; }
+.cs-student-recent-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px solid var(--cs-line); }
+.cs-student-recent-row div { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.cs-student-recent-row strong { overflow: hidden; color: var(--cs-ink); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.cs-student-recent-row span { color: var(--cs-muted); font-size: 9px; }
+.cs-student-recent-row em { flex: 0 0 auto; padding: 4px 7px; border-radius: 5px; color: #28784f; background: #eaf7ef; font-size: 8px; font-style: normal; font-weight: 800; text-transform: capitalize; }
+.cs-student-empty { padding: 17px 0; color: var(--cs-muted); font-size: 10px; text-align: center; }
+.cs-student-inbox-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.cs-student-inbox-card > div > span { display: block; margin-top: 4px; color: var(--cs-muted); font-size: 10px; }
+
+/* Portal frame: a persistent, full-height institutional navigation rail on desktop. */
+@media (min-width: 1024px) {
+  .campus-app-shell .cs-workspace-controls { display: none !important; }
+  .campus-app-shell .cs-workspace-layout { display: block !important; }
+  .campus-app-shell .cs-workspace-sidebar {
+    position: fixed !important; z-index: 35; left: 0; top: 58px; bottom: 0;
+    width: 246px; height: auto !important; max-height: none !important;
+    margin: 0 !important; border: 0 !important; border-radius: 0 !important;
+  }
+  .campus-app-shell .cs-workspace-layout > .cs-portal-content {
+    min-height: calc(100vh - 76px); margin-left: 264px;
+  }
+  .campus-app-shell .cs-admin-welcome,
+  .campus-app-shell .cs-staff-account-bar { margin-left: 264px; }
+  .campus-app-shell .cs-admin-workspace { width: 100%; max-width: none; }
+  .campus-app-shell .cs-student-account { width: 100%; max-width: none; }
+  .campus-app-shell .cs-student-account > .space-y-4 { width: 100%; }
+  .campus-app-shell .cs-portal-page-heading { border-radius: 8px !important; }
+}
+@media (max-width: 1023px) {
+  .cs-student-overview-grid, .cs-student-overview-grid.two { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 640px) {
+  .cs-student-identity-panel { align-items: flex-start; flex-wrap: wrap; padding: 14px; }
+  .cs-student-avatar { width: 46px; height: 46px; flex-basis: 46px; font-size: 15px; }
+  .cs-student-identity-panel h3 { font-size: 16px; }
+  .cs-student-primary-action { width: 100%; }
+  .cs-student-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .cs-student-panel { padding: 14px; }
+}
+.dark .cs-student-identity-panel, .dark .cs-student-panel, .dark .cs-student-cgpa { background: #171a20; border-color: #343944; }
+.dark .cs-student-meta span { background: #292e37; color: #c0c6cf; }
+.dark .cs-student-stats > div { background: #242a32; }
+.dark .cs-student-stats > div.positive { background: #1b3429; }
+.dark .cs-student-stats > div.warning { background: #382a22; }
+.dark .cs-student-stats strong { color: #f1f3f5; }
+.dark .cs-student-attendance-count, .dark .cs-student-chart-row > div { background: #262c35; }

@@ -14,6 +14,41 @@ type Props = {
   onTakeAttendance?: (profile: any) => void;
   branding?: any;
 };
+type StudentOverviewProps = { profile:any; courses:any[]; attendance:any[]; attempts:any[]; unreadCount:number; onTakeAttendance?:()=>void; onOpenSection:(section:'attempts'|'results'|'attendance'|'requests'|'inbox')=>void; };
+
+function StudentAcademicOverview({profile,courses,attendance,attempts,unreadCount,onTakeAttendance,onOpenSection}:StudentOverviewProps) {
+  const [transcript,setTranscript]=useState<any>(null);
+  const [transcriptError,setTranscriptError]=useState('');
+  useEffect(()=>{let active=true;(async()=>{try{const {data,error}=await supabase.rpc('get_my_academic_transcript');if(!active)return;if(error)setTranscriptError(db.friendly(error));else setTranscript(data||null);}catch(error){if(active)setTranscriptError(db.friendly(error));}})();return()=>{active=false;};},[]);
+  const rows:any[]=Array.isArray(transcript?.rows)?transcript.rows:[];
+  const gradeable=rows.filter(row=>row.grade_point!=null&&Number(row.credit_units)>0);
+  const policy=transcript?.settings?.repeat_policy||'latest_attempt';
+  const latest=new Map<string,any>();
+  gradeable.forEach(row=>{const old=latest.get(row.course_id);if(!old||Number(row.attempt_number)>Number(old.attempt_number)||(Number(row.attempt_number)===Number(old.attempt_number)&&String(row.created_at)>String(old.created_at)))latest.set(row.course_id,row);});
+  let counted=Array.from(latest.values());
+  if(policy==='all_attempts')counted=gradeable;
+  if(policy==='highest_grade'){const best=new Map<string,any>();gradeable.forEach(row=>{const old=best.get(row.course_id);if(!old||Number(row.grade_point)>Number(old.grade_point)||(Number(row.grade_point)===Number(old.grade_point)&&Number(row.attempt_number)>Number(old.attempt_number)))best.set(row.course_id,row);});counted=Array.from(best.values());}
+  const units=counted.reduce((sum,row)=>sum+Number(row.credit_units),0);
+  const cgpa=units?counted.reduce((sum,row)=>sum+Number(row.grade_point)*Number(row.credit_units),0)/units:null;
+  const maxPoint=Number(transcript?.settings?.maximum_grade_point||0);
+  const passed=new Set(attempts.filter(row=>row.status==='passed').map(row=>row.course_code||row.course_title)).size;
+  const carryovers=new Set(attempts.filter(row=>row.is_current_carryover).map(row=>row.course_code||row.course_title)).size;
+  const termMap=new Map<string,any[]>();
+  gradeable.forEach(row=>{const key=String(row.term_id||row.term_name||'term');const bucket=termMap.get(key)||[];bucket.push(row);termMap.set(key,bucket);});
+  const terms=Array.from(termMap.values()).map(rowsInTerm=>{const one=new Map<string,any>();rowsInTerm.forEach(row=>{const old=one.get(row.course_id);if(!old||Number(row.attempt_number)>Number(old.attempt_number))one.set(row.course_id,row);});const values=Array.from(one.values());const credits=values.reduce((sum,row)=>sum+Number(row.credit_units),0);return{label:values[0]?.period_name&&values[0]?.term_name?values[0].period_name+' · '+values[0].term_name:'Academic term',gpa:credits?values.reduce((sum,row)=>sum+Number(row.grade_point)*Number(row.credit_units),0)/credits:0,sort:values[0]?.period_starts_on||values[0]?.term_sequence||''};}).filter(term=>term.gpa>0).sort((a,b)=>String(a.sort).localeCompare(String(b.sort))).slice(-8);
+  const recent=[...attendance].sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at))).slice(0,4);
+  const maxBar=Math.max(maxPoint||5,...terms.map(term=>term.gpa),1);
+  const initials=String(profile.full_name||'Student').trim().split(/\\s+/).slice(0,2).map((word:string)=>word[0]||'').join('').toUpperCase();
+  return <div className="cs-student-dashboard-v2 space-y-4">
+    <section className="cs-student-identity-panel"><div className="cs-student-avatar">{initials}</div><div className="min-w-0 flex-1"><p className="cs-panel-kicker">Student profile</p><h3>{profile.full_name}</h3><p>{profile.student_id} · {profile.department||'Department not assigned'}</p><div className="cs-student-meta"><span>{profile.current_level||(profile.level?profile.level+' Level':'Level not assigned')}</span>{profile.admission_set&&<span>{profile.admission_set}</span>}<span className={profile.academic_status==='probation'?'is-warning':''}>{profile.academic_status==='probation'?'Academic probation':'Active student'}</span></div></div>{onTakeAttendance&&<button type="button" onClick={onTakeAttendance} className="cs-student-primary-action"><Scan className="w-4 h-4"/>Take attendance</button>}</section>
+    <div className="cs-student-overview-grid"><section className="cs-student-panel"><div className="cs-panel-heading"><div><p className="cs-panel-kicker">Academic progress</p><h3>Your study record</h3></div><button onClick={()=>onOpenSection('attempts')}>View attempts →</button></div><div className="cs-student-stats"><div><span>Registered courses</span><strong>{courses.length}</strong></div><div className="positive"><span>Passed courses</span><strong>{passed}</strong></div><div className="warning"><span>Carryovers</span><strong>{carryovers}</strong></div><div><span>Course attempts</span><strong>{attempts.length}</strong></div></div><div className="cs-student-panel-footer"><span>Course enrolment requests</span><button onClick={()=>onOpenSection('requests')}>View requests →</button></div></section>
+    <section className="cs-student-cgpa"><p className="cs-panel-kicker">Current CGPA</p><strong>{cgpa==null?'—':cgpa.toFixed(2)}</strong><span>{maxPoint>0?'Out of '+maxPoint.toFixed(2):'Cumulative Grade Point Average'}</span>{transcriptError?<small className="error">{transcriptError}</small>:cgpa==null?<small>CGPA appears when grade settings, course credits and published results are available.</small>:<small>{units.toFixed(1)} credit units counted</small>}<button onClick={()=>onOpenSection('results')}>View academic results →</button></section></div>
+    <div className="cs-student-overview-grid two"><section className="cs-student-panel"><div className="cs-panel-heading"><div><p className="cs-panel-kicker">Performance</p><h3>Academic trend</h3></div><span>GPA by term</span></div>{!terms.length?<div className="cs-student-chart-empty"><p>No graded term results yet</p><span>Published grades will build your performance history here.</span></div>:<div className="cs-student-chart">{terms.map((term,index)=><div className="cs-student-chart-row" key={term.label+index}><span title={term.label}>{term.label}</span><div><i style={{width:Math.max(2,term.gpa/maxBar*100)+'%'}}/></div><strong>{term.gpa.toFixed(2)}</strong></div>)}</div>}</section>
+    <section className="cs-student-panel"><div className="cs-panel-heading"><div><p className="cs-panel-kicker">Attendance</p><h3>Recent attendance history</h3></div><button onClick={()=>onOpenSection('attendance')}>View more →</button></div><div className="cs-student-attendance-count"><strong>{attendance.length}</strong><span>Recorded class check-ins</span></div>{!recent.length?<p className="cs-student-empty">No attendance records have been recorded yet.</p>:recent.map(row=><div className="cs-student-recent-row" key={row.id}><div><strong>{row.course}</strong><span>{new Date(row.created_at).toLocaleString()}</span></div><em>{row.status}</em></div>)}</section></div>
+    <section className="cs-student-panel cs-student-inbox-card"><div><p className="cs-panel-kicker">Student services</p><h3>Messages and notifications</h3><span>{unreadCount} unread messages</span></div><button onClick={()=>onOpenSection('inbox')}>Open inbox →</button></section>
+  </div>;
+}
+
 
 export default function StudentAccountPortal({ onClose, onEnroll, onTakeAttendance, branding }: Props) {
   const [mode, setMode] = useState<'login' | 'signup'>('login');
@@ -356,20 +391,8 @@ export default function StudentAccountPortal({ onClose, onEnroll, onTakeAttendan
                </div><span className="cs-portal-page-context">Student portal</span></div>
              </header>
 
-             {activeSection==='courses' && <div className="rounded-2xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50/70 dark:bg-emerald-950/20 p-4 sm:p-5 space-y-3">
-               <div className="flex flex-wrap items-start justify-between gap-2"><div><p className="text-[10px] uppercase tracking-[.16em] font-black text-emerald-700 dark:text-emerald-300">Academic record</p><h3 className="text-base font-extrabold text-slate-900 dark:text-white mt-1">Account overview</h3><p className="text-[11px] text-slate-600 dark:text-slate-300 mt-1">{profile.department || 'Department not assigned'} · {profile.level || 'Level not set'}</p></div><span className="rounded-full px-3 py-1.5 text-[10px] font-extrabold bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">Account approved</span></div>
-               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                 <div className="rounded-xl bg-white dark:bg-slate-900 p-3"><p className="text-[10px] text-slate-500">Approved courses</p><p className="text-xl font-black text-slate-900 dark:text-white">{courses.length}</p></div>
-                 <div className="rounded-xl bg-white dark:bg-slate-900 p-3"><p className="text-[10px] text-slate-500">Pending requests</p><p className="text-xl font-black text-slate-900 dark:text-white">{enrollmentRequests.filter((r:any)=>r.status==='pending').length}</p></div>
-                 <div className="rounded-xl bg-white dark:bg-slate-900 p-3"><p className="text-[10px] text-slate-500">Face enrolment</p><p className="text-xl font-black text-slate-900 dark:text-white">{courses.filter((c:any)=>c.face_enrolled).length}/{courses.length}</p></div>
-                 <div className="rounded-xl bg-white dark:bg-slate-900 p-3"><p className="text-[10px] text-slate-500">Unread messages</p><p className="text-xl font-black text-slate-900 dark:text-white">{unreadCount}</p></div>
-               </div>
-               <div className="flex flex-wrap gap-2">
-                 <button type="button" onClick={()=>setActiveSection('requests')} className="rounded-lg border border-emerald-300 dark:border-emerald-800 bg-white dark:bg-slate-900 px-3 py-2 text-[11px] font-bold text-emerald-800 dark:text-emerald-200">View course requests</button>
-                 <button type="button" onClick={()=>setActiveSection('inbox')} className="rounded-lg border border-emerald-300 dark:border-emerald-800 bg-white dark:bg-slate-900 px-3 py-2 text-[11px] font-bold text-emerald-800 dark:text-emerald-200">Open inbox</button>
-               </div>
-             </div>}
-             {activeSection==='courses' && <section className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+             {activeSection==='courses' && <StudentAcademicOverview profile={profile} courses={courses} attendance={attendance} attempts={dashboard?.course_attempts || []} unreadCount={unreadCount} onTakeAttendance={()=>onTakeAttendance?.(profile)} onOpenSection={section=>setActiveSection(section)}/>}
+              {activeSection==='courses' && <section className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
                  <h3 className="font-extrabold text-slate-900 dark:text-white">My courses</h3>
                  <button type="button" onClick={()=>onEnroll(profile,courses)} className="w-full sm:w-auto rounded-xl bg-emerald-900 text-amber-300 px-4 py-2.5 text-xs font-bold">{courses.length===0?'Choose courses':'Add a course'}</button>
