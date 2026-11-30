@@ -571,3 +571,24 @@ body:has(.cs-student-sidebar.is-open) { overflow: hidden; }
   .campus-app-shell .cs-student-sidebar:not(.is-open) { visibility: hidden; }
   .campus-app-shell .cs-student-sidebar.is-open { visibility: visible; }
 }
+
+.campus-app-shell.dark .cs-student-topbar {
+  border-color: #353b45;
+  background: #171a20;
+}
+.campus-app-shell.dark .cs-student-topbar-title h2 { color: #f3f4f6; }
+.campus-app-shell.dark .cs-student-space-tag {
+  border-color: #343944;
+  color: #c0c6cf;
+  background: #242a32;
+}
+.campus-app-shell.dark .cs-student-signout-button {
+  border-color: #5c3037;
+  color: #ffc2c6;
+  background: #301f24;
+}
+.campus-app-shell.dark .cs-student-menu-button {
+  border-color: #39414d;
+  color: #f3f4f6;
+  background: #1c222b;
+}
