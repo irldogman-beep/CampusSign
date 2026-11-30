@@ -6,7 +6,6 @@ import {
   GraduationCap,
   Bell,
   UserRound,
-  LogOut,
 } from 'lucide-react';
 import './StudentSidebar.css';
 import type { LucideIcon } from 'lucide-react';
@@ -22,12 +21,11 @@ export type StudentSection =
 
 type StudentSidebarProps = {
   activeSection: StudentSection;
+  mobileOpen: boolean;
   onNavigate: (section: StudentSection) => void;
   counts: Partial<Record<StudentSection, number>>;
   institutionName: string;
   studentName: string;
-  signingOut: boolean;
-  onSignOut: () => void | Promise<void>;
 };
 
 type NavigationItem = {
@@ -69,15 +67,14 @@ const navigationGroups: NavigationGroup[] = [
 
 export default function StudentSidebar({
   activeSection,
+  mobileOpen,
   onNavigate,
   counts,
   institutionName,
   studentName,
-  signingOut,
-  onSignOut,
 }: StudentSidebarProps) {
   return (
-    <aside className="cs-workspace-sidebar cs-student-sidebar" aria-label="Student portal sidebar">
+    <aside id="student-workspace-navigation" className={`cs-workspace-sidebar cs-student-sidebar${mobileOpen ? " is-open" : ""}`} aria-label="Student portal sidebar">
       <div className="cs-student-sidebar__brand">
         <span className="cs-student-sidebar__mark" aria-hidden="true">
           <GraduationCap size={21} />
@@ -129,15 +126,6 @@ export default function StudentSidebar({
             <span>Student account</span>
           </span>
         </div>
-        <button
-          className="cs-student-sidebar__logout"
-          type="button"
-          onClick={onSignOut}
-          disabled={signingOut}
-        >
-          <LogOut size={17} aria-hidden />
-          <span>{signingOut ? 'Signing out…' : 'Log out'}</span>
-        </button>
       </div>
     </aside>
   );

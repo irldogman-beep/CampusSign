@@ -1,11 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   AlertTriangle, Bell, BookOpen, CalendarDays, CheckCircle2, Clock3, ClipboardList,
-  GraduationCap, Scan, LogOut, RefreshCw, ShieldCheck, UserRound, Eye, EyeOff
+  GraduationCap, Scan, LogOut, RefreshCw, ShieldCheck, Eye, EyeOff, Menu, X
 } from 'lucide-react';
 import { supabase } from './supabase';
 import * as db from './db';
-import WorkspaceUxControls from './WorkspaceUxControls';
 import StudentSidebar from './StudentSidebar';
 const StudentResults = React.lazy(() => import('./StudentResults'));
 
@@ -72,6 +71,7 @@ export default function StudentAccountPortal({ onClose, onEnroll, onTakeAttendan
   const [notice, setNotice] = useState('');
   const [expandedNotification, setExpandedNotification] = useState<string | null>(null);
   const [activeSection, setActiveSection] = useState<'courses' | 'attempts' | 'results' | 'attendance' | 'requests' | 'inbox' | 'profile'>('courses');
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [attendanceCourseFilter, setAttendanceCourseFilter] = useState('');
   const [attendanceDateFilter, setAttendanceDateFilter] = useState('');
   const [rerollStatus, setRerollStatus] = useState<any>(null);
@@ -257,6 +257,7 @@ export default function StudentAccountPortal({ onClose, onEnroll, onTakeAttendan
   };
 
   const signOut = async () => {
+    setMobileSidebarOpen(false);
     setBusy(true);
     try {
       const { error: signOutError } = await supabase.auth.signOut();
@@ -287,19 +288,28 @@ export default function StudentAccountPortal({ onClose, onEnroll, onTakeAttendan
   );
   const isSignedIn = !!profile;
 
+  useEffect(() => {
+    if (!mobileSidebarOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileSidebarOpen(false);
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [mobileSidebarOpen]);
+
   return (
     <div className="cs-student-account max-w-5xl mx-auto space-y-4 sm:space-y-5 page-enter px-0.5">
-      <section className="cs-space-header cs-space-header--student">
+      {(!isSignedIn || profile?.status !== 'approved') && <section className="cs-space-header cs-space-header--student">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0"><p className="text-[10px] uppercase tracking-[.18em] text-emerald-200 font-black">{branding?.brand_name || 'CampusSign'} · Student</p><h1 className="text-lg sm:text-xl font-black mt-0.5">{branding?.student_app_name || 'Student workspace'}</h1></div>
           {isSignedIn
             ? <button type="button" onClick={signOut} disabled={busy} className="inline-flex items-center gap-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 px-4 py-2.5 text-xs font-extrabold text-rose-700 dark:text-rose-200 disabled:opacity-50"><LogOut className="w-4 h-4"/>{busy ? 'Signing out…' : 'Sign out'}</button>
             : <button type="button" onClick={onClose} className="rounded-xl border border-slate-200 dark:border-slate-700 px-4 py-2.5 text-xs font-bold text-slate-600 dark:text-slate-300">Back</button>}
         </div>
-      </section>
+      </section>}
 
-      {notice && <div role="status" className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 text-emerald-800 dark:text-emerald-200 text-xs">{notice}</div>}
-      {error && <div role="alert" className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-200 text-xs flex gap-2"><AlertTriangle className="w-4 h-4 shrink-0"/><span>{error}</span></div>}
+      {(!isSignedIn || profile?.status !== 'approved') && notice && <div role="status" className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 text-emerald-800 dark:text-emerald-200 text-xs">{notice}</div>}
+      {(!isSignedIn || profile?.status !== 'approved') && error && <div role="alert" className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-200 text-xs flex gap-2"><AlertTriangle className="w-4 h-4 shrink-0"/><span>{error}</span></div>}
 
       {loading ? <div className="py-16 text-center text-sm text-slate-500"><RefreshCw className="w-6 h-6 animate-spin mx-auto mb-2"/>Loading your student account…</div> : !isSignedIn ? (
         <section className="cs-auth-layout cs-auth-layout--student">
@@ -338,13 +348,7 @@ export default function StudentAccountPortal({ onClose, onEnroll, onTakeAttendan
         </section>
       ) : (
         <div className="space-y-4">
-          {profile.status === 'approved' && <div className="flex justify-end">
-            <button type="button" onClick={() => onTakeAttendance?.(profile)} className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-900 hover:bg-emerald-800 px-4 py-3 text-xs font-extrabold text-white shadow-sm border border-emerald-700">
-              <Scan className="w-4 h-4"/>Take attendance
-            </button>
-          </div>}
-
-          <section className="px-1">
+          {profile.status !== 'approved' && <section className="px-1">
             <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
               <div className="min-w-0"><p className="text-sm font-extrabold text-slate-900 dark:text-white">{profile.full_name}</p><p className="text-[11px] text-slate-500 break-all">{profile.student_id}</p></div>
               {profile.status !== 'approved' && <span className={`text-[10px] font-bold ${profile.status==='rejected'?'text-rose-600 dark:text-rose-300':'text-amber-700 dark:text-amber-300'}`}>{profile.status==='rejected'?'Verification declined':'Awaiting verification'}</span>}
@@ -352,36 +356,47 @@ export default function StudentAccountPortal({ onClose, onEnroll, onTakeAttendan
             {profile.status==='pending' && <div className="mt-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 p-4"><p className="text-xs text-amber-900 dark:text-amber-200 font-semibold">Your details are being checked by an administrator. Course selection and face enrolment will be available after your account is approved.</p><button type="button" onClick={refresh} className="mt-3 rounded-xl border border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200 px-4 py-2.5 text-xs font-bold">Check approval status</button></div>}
             {profile.status==='rejected' && <p className="mt-4 text-xs text-rose-700 dark:text-rose-300">Your account was not approved. Contact your department office to confirm or correct your details.</p>}
             {profile.status==='approved' && profile.academic_status==='probation' && <div className="mt-4 rounded-2xl border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/30 p-4"><p className="text-xs font-bold text-amber-900 dark:text-amber-200">You are currently on academic probation.</p><p className="mt-1 text-[11px] text-amber-800 dark:text-amber-300">Your student account remains active. Contact your department for the conditions you need to meet to return to good academic standing.</p></div>}
-          </section>
+          </section>}
 
           {profile.status==='approved' && <>
              <div className="cs-workspace-layout-shell">
-             <WorkspaceUxControls drawerId="student-workspace-navigation" label="Student workspace navigation" />
-             <div className="cs-workspace-layout grid grid-cols-1 lg:grid-cols-[210px_minmax(0,1fr)] gap-4 lg:gap-6 items-start">
-               <StudentSidebar
-                 activeSection={activeSection}
-                 onNavigate={setActiveSection}
-                 counts={{
-                   courses: courses.length,
-                   attempts: (dashboard?.course_attempts || []).length,
-                   attendance: attendance.length,
-                   requests: enrollmentRequests.length,
-                   inbox: unreadCount,
-                 }}
-                 institutionName={String(branding?.institution_name || branding?.brand_name || 'CampusSign')}
-                 studentName={String(profile.full_name || 'Student')}
-                 signingOut={busy}
-                 onSignOut={signOut}
-               />
+             <StudentSidebar
+               mobileOpen={mobileSidebarOpen}
+               activeSection={activeSection}
+               onNavigate={(section) => { setActiveSection(section); setMobileSidebarOpen(false); }}
+               counts={{
+                 courses: courses.length,
+                 attempts: (dashboard?.course_attempts || []).length,
+                 attendance: attendance.length,
+                 requests: enrollmentRequests.length,
+                 inbox: unreadCount,
+               }}
+               institutionName={String(branding?.institution_name || branding?.brand_name || 'CampusSign')}
+               studentName={String(profile.full_name || 'Student')}
+             />
+             {mobileSidebarOpen && <button type="button" className="cs-student-sidebar-overlay" aria-label="Close student navigation" onClick={() => setMobileSidebarOpen(false)} />}
+             <div className="cs-student-main-area min-w-0">
+               <header className="cs-student-topbar">
+                 <div className="cs-student-topbar-left">
+                   <button type="button" className="cs-student-menu-button" aria-label={mobileSidebarOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-controls="student-workspace-navigation" aria-expanded={mobileSidebarOpen} onClick={() => setMobileSidebarOpen(open => !open)}>
+                     {mobileSidebarOpen ? <X size={18} aria-hidden /> : <Menu size={18} aria-hidden />}
+                   </button>
+                   <div className="cs-student-topbar-title">
+                     <p>{branding?.brand_name || 'CampusSign'}</p>
+                     <h2>{({courses:'My academic dashboard',attempts:'Course attempts & carryovers',results:'My results',attendance:'Attendance history',requests:'Course enrolment requests',inbox:'Messages & notifications',profile:'Student profile'} as Record<string,string>)[activeSection] || 'Student workspace'}</h2>
+                   </div>
+                 </div>
+                 <div className="cs-student-topbar-actions">
+                   <span className="cs-student-space-tag">Student Space</span>
+                   <button type="button" onClick={signOut} disabled={busy} className="cs-student-signout-button">
+                     <LogOut size={16} aria-hidden />{busy ? 'Signing out…' : 'Sign out'}
+                   </button>
+                 </div>
+               </header>
                <div className="cs-portal-content min-w-0 space-y-4">
-             <div className="cs-student-page-titlebar">
-               <div><p>STUDENT WORKSPACE <span>/</span> {({courses:'OVERVIEW',attempts:'COURSE ATTEMPTS',results:'RESULTS',attendance:'ATTENDANCE',requests:'ENROLMENT REQUESTS',inbox:'MESSAGES',profile:'PROFILE'} as Record<string,string>)[activeSection]}</p>
-                 <h2>{({courses:'My academic dashboard',attempts:'Course attempts & carryovers',results:'My results',attendance:'Attendance history',requests:'Course enrolment requests',inbox:'Messages & notifications',profile:'Student profile'} as Record<string,string>)[activeSection] || 'Student workspace'}</h2>
-               </div>
-               <span className="cs-student-page-user"><UserRound className="w-4 h-4"/><span>{profile.full_name}</span></span>
-             </div>
-
-             {activeSection==='courses' && <StudentAcademicOverview profile={profile} courses={courses} attendance={attendance} attempts={dashboard?.course_attempts || []} unreadCount={unreadCount} onTakeAttendance={()=>onTakeAttendance?.(profile)} onOpenSection={section=>setActiveSection(section)}/>}
+                 {notice && <div role="status" className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 text-emerald-800 dark:text-emerald-200 text-xs">{notice}</div>}
+                 {error && <div role="alert" className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-200 text-xs flex gap-2"><AlertTriangle className="w-4 h-4 shrink-0"/><span>{error}</span></div>}
+{activeSection==='courses' && <StudentAcademicOverview profile={profile} courses={courses} attendance={attendance} attempts={dashboard?.course_attempts || []} unreadCount={unreadCount} onTakeAttendance={()=>onTakeAttendance?.(profile)} onOpenSection={section=>setActiveSection(section)}/>}
               {activeSection==='courses' && <section className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
                  <h3 className="font-extrabold text-slate-900 dark:text-white">My courses</h3>
@@ -446,7 +461,7 @@ export default function StudentAccountPortal({ onClose, onEnroll, onTakeAttendan
                          <option value="">Choose new department</option>{departments.filter(d=>d.name!==profile.department).map(d=><option key={d.id} value={d.name}>{d.name}</option>)}
                        </select>
                        <textarea required minLength={10} maxLength={500} rows={3} value={rerollReason} onChange={e=>setRerollReason(e.target.value)} placeholder="Tell us why you need to change department (10–500 characters)" className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-3 text-xs resize-y"/>
-                       <button type="submit" disabled={busy||!rerollDepartment||rerollReason.trim().length<10} className="w-full rounded-xl border border-emerald-800 text-emerald-800 dark:text-emerald-300 px-4 py-3 text-xs font-bold disabled:opacity-50">Request department change</button>
+                        <button type="submit" disabled={busy||!rerollDepartment||rerollReason.trim().length<10} className="w-full rounded-xl border border-emerald-800 text-emerald-800 dark:text-emerald-300 px-4 py-3 text-xs font-bold disabled:opacity-50">Request department change</button>
                      </form>
                    </>
                  )}
