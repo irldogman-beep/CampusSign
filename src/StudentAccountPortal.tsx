@@ -381,6 +381,7 @@ export default function StudentAccountPortal({ onClose, onEnroll, onTakeAttendan
                    </div>
                  </div>
                  <div className="cs-student-topbar-actions">
+                   <span className="cs-student-space-tag">Student Space</span>
                    <button type="button" onClick={signOut} disabled={busy} className="cs-student-signout-button">
                      <LogOut size={16} aria-hidden />{busy ? 'Signing out…' : 'Sign out'}
                    </button>

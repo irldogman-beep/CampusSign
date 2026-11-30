@@ -53,7 +53,7 @@ const navigationGroups: NavigationGroup[] = [
     ],
   },
   {
-    label: 'Student services',
+    label: 'Student Services',
     items: [
       { id: 'requests', label: 'Course requests', icon: ClipboardList },
       { id: 'inbox', label: 'Inbox', icon: Bell },

@@ -1,33 +1,607 @@
-/* Student portal sidebar — responsive, accessible and theme-aware. */
+/* Student portal navigation only. Kept separate from shared staff/admin styles. */
 .cs-student-sidebar {
-  box-sizing: border-box; position: fixed; inset: 0 auto 0 0; z-index: 1300;
-  display: flex; flex-direction: column; width: 256px; min-width: 256px; height: 100vh; height: 100dvh;
-  margin: 0; padding: 18px 12px 12px; overflow: hidden;
-  border: 0; border-radius: 0; color: #f5f7fa; background: var(--cs-color-sidebar);
+  box-sizing: border-box;
+  display: flex !important;
+  flex-direction: column;
+  width: 256px;
+  min-width: 256px;
+  height: calc(100dvh - 28px);
+  max-height: calc(100dvh - 28px);
+  padding: 18px 12px 12px !important;
+  overflow: hidden !important;
+  border: 1px solid var(--cs-color-sidebar-border) !important;
+  border-radius: 14px !important;
+  color: #f5f5f5;
+  background: var(--cs-color-sidebar) !important;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 12%) !important;
 }
-.cs-student-sidebar__brand { display:flex; flex:0 0 auto; align-items:center; gap:11px; min-width:0; padding:2px 8px 16px; border-bottom:1px solid var(--cs-color-sidebar-border); }
-.cs-student-sidebar__mark { display:grid; flex:0 0 38px; width:38px; height:38px; place-items:center; border-radius:10px; color:#fff; background:#333; }
-.cs-student-sidebar__brand-copy,.cs-student-sidebar__identity-copy { display:flex; min-width:0; flex-direction:column; }
-.cs-student-sidebar__eyebrow { color:#c1c8d1; font-size:11px; font-weight:650; line-height:1.4; }
-.cs-student-sidebar__brand-copy strong { overflow:hidden; color:#fff; font-size:13px; font-weight:750; line-height:1.4; text-overflow:ellipsis; white-space:nowrap; }
-.cs-student-sidebar__navigation { display:flex; min-height:0; flex:1 1 auto; flex-direction:column; gap:17px; margin:16px 0 12px; overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; }
-.cs-student-sidebar__group { min-width:0; }
-.cs-student-sidebar__group-label { margin:0 8px 7px; color:#c1c8d1; font-size:11px; font-weight:750; letter-spacing:.1em; line-height:1.4; text-transform:uppercase; }
-.cs-student-sidebar__group-items { display:flex; flex-direction:column; gap:4px; }
-.cs-student-sidebar__item { display:flex; width:100%; min-width:0; min-height:44px; align-items:center; gap:11px; padding:0 10px; border:1px solid transparent; border-radius:9px; color:#d6dce4; background:transparent; font:inherit; font-size:12px; font-weight:600; text-align:left; cursor:pointer; transition:color 140ms ease,background 140ms ease; }
-.cs-student-sidebar__item:hover { color:#fff; background:var(--cs-color-sidebar-hover); }
-.cs-student-sidebar__item:focus-visible { outline:2px solid var(--cs-color-accent); outline-offset:2px; }
-.cs-student-sidebar__item.is-active { color:#fff; background:var(--cs-color-sidebar-active); }
-.cs-student-sidebar__item>svg { flex:0 0 auto; color:#c5ccd5; }
-.cs-student-sidebar__item-label { min-width:0; flex:1 1 auto; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.cs-student-sidebar__count { display:inline-flex; min-width:22px; height:22px; flex:0 0 auto; align-items:center; justify-content:center; padding:0 6px; border-radius:7px; color:#fff; background:#454d58; font-size:11px; font-weight:750; font-variant-numeric:tabular-nums; }
-.cs-student-sidebar__footer { display:flex; flex:0 0 auto; flex-direction:column; gap:10px; padding:12px 4px 0; border-top:1px solid var(--cs-color-sidebar-border); }
-.cs-student-sidebar__identity { display:flex; min-width:0; align-items:center; gap:9px; padding:2px 5px; }
-.cs-student-sidebar__avatar { display:grid; width:32px; height:32px; flex:0 0 32px; place-items:center; border-radius:50%; color:#fff; background:#444; font-size:12px; font-weight:750; }
-.cs-student-sidebar__identity-copy strong { overflow:hidden; color:#f5f7fa; font-size:12px; font-weight:700; text-overflow:ellipsis; white-space:nowrap; }
-.cs-student-sidebar__identity-copy span { margin-top:2px; color:#c1c8d1; font-size:11px; }
-@media (max-width:900px) {
- .cs-student-sidebar { width:min(280px,calc(100vw - 48px)); min-width:0; padding-top:calc(18px + env(safe-area-inset-top)); padding-bottom:calc(12px + env(safe-area-inset-bottom)); transform:translateX(-105%); transition:transform 180ms ease; box-shadow:12px 0 32px rgb(0 0 0 / 22%); }
- .cs-student-sidebar.is-open { transform:translateX(0); }
+
+.cs-student-sidebar__brand {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  padding: 2px 8px 18px;
+  border-bottom: 1px solid var(--cs-color-sidebar-border);
 }
-@media (prefers-reduced-motion:reduce) { .cs-student-sidebar,.cs-student-sidebar__item { transition:none; } }
+
+.cs-student-sidebar__mark {
+  display: grid;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 10px;
+  color: #fff;
+  background: #333;
+}
+
+.cs-student-sidebar__brand-copy,
+.cs-student-sidebar__identity-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.cs-student-sidebar__eyebrow {
+  color: #a3a3a3;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.cs-student-sidebar__brand-copy strong {
+  overflow: hidden;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cs-student-sidebar__navigation {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 19px;
+  margin: 18px 0 12px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #555 #242424;
+  scrollbar-width: thin;
+}
+
+.cs-student-sidebar__navigation::-webkit-scrollbar {
+  width: 5px;
+}
+
+.cs-student-sidebar__navigation::-webkit-scrollbar-track {
+  background: #242424;
+}
+
+.cs-student-sidebar__navigation::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  background: #555;
+}
+
+.cs-student-sidebar__group {
+  min-width: 0;
+}
+
+.cs-student-sidebar__group-label {
+  margin: 0 8px 7px;
+  color: #858585;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: .13em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.cs-student-sidebar__group-items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cs-student-sidebar__item {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  align-items: center;
+  gap: 11px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: #c2c2c2;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 550;
+  text-align: left;
+  cursor: pointer;
+  transition: color 140ms ease, background 140ms ease;
+}
+
+.cs-student-sidebar__item:hover {
+  color: #fff;
+  background: var(--cs-color-sidebar-hover);
+}
+
+.cs-student-sidebar__item:focus-visible,
+.cs-student-sidebar__logout:focus-visible {
+  outline: 2px solid var(--cs-color-accent);
+  outline-offset: 2px;
+}
+
+.cs-student-sidebar__item.is-active {
+  color: #fff;
+  background: var(--cs-color-sidebar-active);
+}
+
+.cs-student-sidebar__item > svg {
+  flex: 0 0 auto;
+  color: #a8a8a8;
+}
+
+.cs-student-sidebar__item.is-active > svg {
+  color: #fff;
+}
+
+.cs-student-sidebar__item-label {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cs-student-sidebar__count {
+  display: inline-flex;
+  min-width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  border-radius: 7px;
+  color: #ddd;
+  background: var(--cs-color-sidebar-border);
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-student-sidebar__footer {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 4px 0;
+  border-top: 1px solid var(--cs-color-sidebar-border);
+}
+
+.cs-student-sidebar__identity {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+  padding: 2px 5px;
+}
+
+.cs-student-sidebar__avatar {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #444;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.cs-student-sidebar__identity-copy strong {
+  overflow: hidden;
+  color: #f5f5f5;
+  font-size: 11px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cs-student-sidebar__identity-copy span {
+  margin-top: 2px;
+  color: #929292;
+  font-size: 9px;
+}
+
+.cs-student-sidebar__logout {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  gap: 11px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: #ddd;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cs-student-sidebar__logout:hover:not(:disabled) {
+  color: #fff;
+  background: #302323;
+}
+
+.cs-student-sidebar__logout:disabled {
+  cursor: wait;
+  opacity: .6;
+}
+
+@media (max-width: 1023px) {
+  .cs-student-sidebar {
+    position: fixed !important;
+    inset: 0 auto 0 0 !important;
+    z-index: 1201;
+    width: min(86vw, 320px) !important;
+    min-width: 0;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    padding: calc(18px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom)) !important;
+    border-radius: 0 16px 16px 0 !important;
+  }
+
+  .cs-student-sidebar__navigation {
+    margin-top: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .cs-student-sidebar {
+    width: min(88vw, 304px) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-student-sidebar__item {
+    transition: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .campus-app-shell .cs-student-account .cs-workspace-layout {
+    grid-template-columns: 256px minmax(0, 1fr) !important;
+  }
+}
+
+/* Student dashboard layout bug fixes — scoped to the student account only. */
+.campus-app-shell main#main-content:has(.cs-student-sidebar) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.campus-app-shell .cs-student-account:has(.cs-workspace-layout-shell) {
+  display: block;
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: clip;
+}
+.campus-app-shell .cs-student-account:has(.cs-workspace-layout-shell),
+.campus-app-shell .cs-student-account:has(.cs-workspace-layout-shell) * {
+  box-sizing: border-box;
+}
+body:has(.cs-student-account) { overflow-x: hidden; }
+
+.campus-app-shell .cs-workspace-layout-shell {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+.campus-app-shell .cs-student-sidebar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: auto !important;
+  bottom: 0 !important;
+  z-index: 1300 !important;
+  width: 256px !important;
+  min-width: 256px !important;
+  max-width: 256px !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-height: none !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  transform: none;
+}
+.campus-app-shell .cs-student-sidebar__navigation {
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.campus-app-shell .cs-student-main-area {
+  display: block;
+  width: calc(100% - 256px) !important;
+  min-width: 0 !important;
+  min-height: 100vh;
+  margin-left: 256px !important;
+  padding: 0;
+  overflow-x: clip;
+}
+.campus-app-shell .cs-student-topbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 72px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  padding: 12px 24px;
+  border-bottom: 1px solid #e7e9ec;
+  background: #fff;
+}
+.campus-app-shell .cs-student-topbar-left,
+.campus-app-shell .cs-student-topbar-actions {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+.campus-app-shell .cs-student-topbar-left { flex: 1 1 260px; }
+.campus-app-shell .cs-student-topbar-title { min-width: 0; }
+.campus-app-shell .cs-student-topbar-title p {
+  margin: 0 0 4px;
+  color: #858d98;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.campus-app-shell .cs-student-topbar-title h2 {
+  margin: 0;
+  color: #202833;
+  font-size: clamp(16px, 1.8vw, 23px);
+  font-weight: 800;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.campus-app-shell .cs-student-topbar-actions {
+  flex: 0 1 auto;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.campus-app-shell .cs-student-space-tag {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  padding: 0 11px;
+  border: 1px solid #e8eaed;
+  border-radius: 999px;
+  color: #66717d;
+  background: #f7f8f9;
+  font-size: 10px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.campus-app-shell .cs-student-signout-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 13px;
+  border: 1px solid #f0d9db;
+  border-radius: 9px;
+  color: #b42332;
+  background: #fff7f7;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.campus-app-shell .cs-student-signout-button:disabled { opacity: .55; }
+.campus-app-shell .cs-student-menu-button {
+  display: none;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e5e7eb;
+  border-radius: 9px;
+  color: #303844;
+  background: #fff;
+}
+.campus-app-shell .cs-student-menu-button:focus-visible,
+.campus-app-shell .cs-student-signout-button:focus-visible {
+  outline: 3px solid rgb(225 29 46 / 35%);
+  outline-offset: 2px;
+}
+.campus-app-shell .cs-student-sidebar-overlay { display: none; }
+.campus-app-shell .cs-student-account .cs-portal-content {
+  display: block;
+  width: 100%;
+  min-width: 0 !important;
+  padding: 22px 24px 32px;
+  overflow-x: clip;
+}
+.campus-app-shell .cs-student-dashboard-v2,
+.campus-app-shell .cs-student-dashboard-v2 > *,
+.campus-app-shell .cs-student-overview-grid,
+.campus-app-shell .cs-student-overview-grid > *,
+.campus-app-shell .cs-student-identity-panel,
+.campus-app-shell .cs-student-identity-panel > * {
+  min-width: 0 !important;
+}
+.campus-app-shell .cs-student-overview-grid {
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, .85fr) !important;
+}
+.campus-app-shell .cs-student-overview-grid.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+.campus-app-shell .cs-student-identity-panel {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.campus-app-shell .cs-student-identity-panel > .flex-1 {
+  flex: 1 1 180px;
+}
+.campus-app-shell .cs-student-identity-panel h3,
+.campus-app-shell .cs-student-identity-panel p { overflow-wrap: anywhere; }
+.campus-app-shell .cs-student-primary-action {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  white-space: normal;
+}
+.campus-app-shell .cs-student-panel,
+.campus-app-shell .cs-student-cgpa {
+  min-width: 0 !important;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.campus-app-shell .cs-student-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.campus-app-shell .cs-student-stats > div { min-width: 0; }
+.campus-app-shell .cs-student-panel-footer,
+.campus-app-shell .cs-student-panel-footer > *,
+.campus-app-shell .cs-student-inbox-card > * { min-width: 0; }
+
+@media (max-width: 899px) {
+  .campus-app-shell .cs-student-main-area {
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+  .campus-app-shell .cs-student-sidebar {
+    width: min(256px, calc(100vw - 48px)) !important;
+    min-width: 0 !important;
+    max-width: 256px !important;
+    padding-top: calc(18px + env(safe-area-inset-top)) !important;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom)) !important;
+    transform: translateX(-105%);
+    transition: transform 180ms ease;
+    box-shadow: 12px 0 32px rgb(0 0 0 / 22%) !important;
+  }
+  .campus-app-shell .cs-student-sidebar.is-open { transform: translateX(0); }
+  .campus-app-shell .cs-student-menu-button { display: inline-flex; flex: 0 0 44px; }
+  .campus-app-shell .cs-student-sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1290;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    background: rgb(12 15 20 / 58%);
+  }
+  .campus-app-shell .cs-student-topbar {
+    padding-top: calc(10px + env(safe-area-inset-top));
+    padding-right: max(14px, env(safe-area-inset-right));
+    padding-left: max(14px, env(safe-area-inset-left));
+  }
+  .campus-app-shell .cs-student-account .cs-portal-content {
+    padding: 18px max(14px, env(safe-area-inset-right)) calc(26px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  }
+  .campus-app-shell .cs-student-overview-grid,
+  .campus-app-shell .cs-student-overview-grid.two {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+@media (max-width: 640px) {
+  .campus-app-shell .cs-student-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .campus-app-shell .cs-student-topbar-actions { gap: 7px; }
+  .campus-app-shell .cs-student-topbar-title h2 { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .campus-app-shell .cs-student-sidebar { transition: none; }
+}
+
+.campus-app-shell .cs-student-main-area .grid > *,
+.campus-app-shell .cs-student-main-area .flex > * {
+  min-width: 0 !important;
+}
+@media (max-width: 899px) {
+  .campus-app-shell .cs-student-main-area { padding-left: 0 !important; }
+  .campus-app-shell .cs-student-sidebar {
+    left: 0 !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+  }
+}
+
+body:has(.cs-student-sidebar.is-open) { overflow: hidden; }
+
+@media (max-width: 899px) {
+  .campus-app-shell .cs-student-sidebar:not(.is-open) { visibility: hidden; }
+  .campus-app-shell .cs-student-sidebar.is-open { visibility: visible; }
+}
+
+.campus-app-shell.dark .cs-student-topbar {
+  border-color: #353b45;
+  background: #171a20;
+}
+.campus-app-shell.dark .cs-student-topbar-title h2 { color: #f3f4f6; }
+.campus-app-shell.dark .cs-student-space-tag {
+  border-color: #343944;
+  color: #c0c6cf;
+  background: #242a32;
+}
+.campus-app-shell.dark .cs-student-signout-button {
+  border-color: #5c3037;
+  color: #ffc2c6;
+  background: #301f24;
+}
+.campus-app-shell.dark .cs-student-menu-button {
+  border-color: #39414d;
+  color: #f3f4f6;
+  background: #1c222b;
+}
+
+
+/* Scoped student sidebar contrast and legibility fixes. Preserve the restored layout rules above. */
+.cs-student-sidebar__group-label {
+  color: #cbd5e1;
+  font-size: 11px;
+}
+.cs-student-sidebar__identity-copy strong,
+.cs-student-sidebar__identity-copy span {
+  color: #f1f5f9;
+  font-size: 11px;
+}
+.cs-student-sidebar__eyebrow { color: #cbd5e1; font-size: 11px; }
