@@ -257,6 +257,7 @@ export default function StudentAccountPortal({ onClose, onEnroll, onTakeAttendan
   };
 
   const signOut = async () => {
+    setMobileSidebarOpen(false);
     setBusy(true);
     try {
       const { error: signOutError } = await supabase.auth.signOut();
@@ -286,6 +287,15 @@ export default function StudentAccountPortal({ onClose, onEnroll, onTakeAttendan
     (!attendanceDateFilter || String(row.created_at || '').slice(0, 10) === attendanceDateFilter)
   );
   const isSignedIn = !!profile;
+
+  useEffect(() => {
+    if (!mobileSidebarOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileSidebarOpen(false);
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [mobileSidebarOpen]);
 
   return (
     <div className="cs-student-account max-w-5xl mx-auto space-y-4 sm:space-y-5 page-enter px-0.5">
@@ -338,7 +348,7 @@ export default function StudentAccountPortal({ onClose, onEnroll, onTakeAttendan
         </section>
       ) : (
         <div className="space-y-4">
-          <section className="px-1">
+          {profile.status !== 'approved' && <section className="px-1">
             <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
               <div className="min-w-0"><p className="text-sm font-extrabold text-slate-900 dark:text-white">{profile.full_name}</p><p className="text-[11px] text-slate-500 break-all">{profile.student_id}</p></div>
               {profile.status !== 'approved' && <span className={`text-[10px] font-bold ${profile.status==='rejected'?'text-rose-600 dark:text-rose-300':'text-amber-700 dark:text-amber-300'}`}>{profile.status==='rejected'?'Verification declined':'Awaiting verification'}</span>}
@@ -346,7 +356,7 @@ export default function StudentAccountPortal({ onClose, onEnroll, onTakeAttendan
             {profile.status==='pending' && <div className="mt-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 p-4"><p className="text-xs text-amber-900 dark:text-amber-200 font-semibold">Your details are being checked by an administrator. Course selection and face enrolment will be available after your account is approved.</p><button type="button" onClick={refresh} className="mt-3 rounded-xl border border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200 px-4 py-2.5 text-xs font-bold">Check approval status</button></div>}
             {profile.status==='rejected' && <p className="mt-4 text-xs text-rose-700 dark:text-rose-300">Your account was not approved. Contact your department office to confirm or correct your details.</p>}
             {profile.status==='approved' && profile.academic_status==='probation' && <div className="mt-4 rounded-2xl border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/30 p-4"><p className="text-xs font-bold text-amber-900 dark:text-amber-200">You are currently on academic probation.</p><p className="mt-1 text-[11px] text-amber-800 dark:text-amber-300">Your student account remains active. Contact your department for the conditions you need to meet to return to good academic standing.</p></div>}
-          </section>
+          </section>}
 
           {profile.status==='approved' && <>
              <div className="cs-workspace-layout-shell">
