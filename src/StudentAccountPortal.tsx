@@ -373,8 +373,6 @@ export default function StudentAccountPortal({ onClose, onEnroll, onTakeAttendan
                }}
                institutionName={String(branding?.institution_name || branding?.brand_name || 'CampusSign')}
                studentName={String(profile.full_name || 'Student')}
-               signingOut={busy}
-               onSignOut={signOut}
              />
              {mobileSidebarOpen && <button type="button" className="cs-student-sidebar-overlay" aria-label="Close student navigation" onClick={() => setMobileSidebarOpen(false)} />}
              <main className="cs-student-main-area min-w-0">
