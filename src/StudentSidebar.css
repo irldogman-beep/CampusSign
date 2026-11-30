@@ -547,3 +547,20 @@ body:has(.cs-student-account) { overflow-x: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .campus-app-shell .cs-student-sidebar { transition: none; }
 }
+
+.campus-app-shell .cs-student-main-area .grid > *,
+.campus-app-shell .cs-student-main-area .flex > * {
+  min-width: 0 !important;
+}
+@media (max-width: 899px) {
+  .campus-app-shell .cs-student-main-area { padding-left: 0 !important; }
+  .campus-app-shell .cs-student-sidebar {
+    left: 0 !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+  }
+}
