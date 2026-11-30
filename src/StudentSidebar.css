@@ -566,3 +566,8 @@ body:has(.cs-student-account) { overflow-x: hidden; }
 }
 
 body:has(.cs-student-sidebar.is-open) { overflow: hidden; }
+
+@media (max-width: 899px) {
+  .campus-app-shell .cs-student-sidebar:not(.is-open) { visibility: hidden; }
+  .campus-app-shell .cs-student-sidebar.is-open { visibility: visible; }
+}
