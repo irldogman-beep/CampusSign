@@ -286,13 +286,13 @@
 }
 
 /* Student dashboard layout bug fixes — scoped to the student account only. */
-.campus-app-shell main#main-content:has(.cs-student-account) {
+.campus-app-shell main#main-content:has(.cs-student-sidebar) {
   width: 100% !important;
   max-width: none !important;
   margin: 0 !important;
   padding: 0 !important;
 }
-.campus-app-shell .cs-student-account {
+.campus-app-shell .cs-student-account:has(.cs-workspace-layout-shell) {
   display: block;
   box-sizing: border-box;
   width: 100% !important;
@@ -302,8 +302,8 @@
   padding: 0 !important;
   overflow-x: clip;
 }
-.campus-app-shell .cs-student-account,
-.campus-app-shell .cs-student-account * {
+.campus-app-shell .cs-student-account:has(.cs-workspace-layout-shell),
+.campus-app-shell .cs-student-account:has(.cs-workspace-layout-shell) * {
   box-sizing: border-box;
 }
 body:has(.cs-student-account) { overflow-x: hidden; }
