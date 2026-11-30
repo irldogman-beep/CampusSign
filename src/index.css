@@ -1528,7 +1528,7 @@ body {
 
 /* Portal frame: a persistent, full-height institutional navigation rail on desktop. */
 @media (min-width: 1024px) {
-  .campus-app-shell .cs-workspace-controls { display: none !important; }
+  /* Workspace controls remain visible on desktop; visibility is managed by WorkspaceUxControls.css. */
   .campus-app-shell .cs-workspace-layout { display: block !important; }
   .campus-app-shell .cs-workspace-sidebar {
     position: fixed !important; z-index: 35; left: 0; top: 58px; bottom: 0;
