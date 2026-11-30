@@ -94,3 +94,19 @@ body.cs-workspace-scroll-locked { overflow:hidden; }
   .cs-student-topbar .cs-workspace-controls { position:relative; z-index:1202; }
   .cs-student-account .cs-student-sidebar { z-index:1203 !important; }
 }
+
+/* Admin places the shared controls inside its welcome/top bar. Keep the desktop collapse action visible there. */
+@media (min-width:1024px) {
+  .cs-admin-workspace .cs-admin-welcome .cs-workspace-controls {
+    display:flex !important;
+    align-items:center;
+    gap:8px;
+    flex:0 0 auto;
+    visibility:visible;
+  }
+  .cs-admin-workspace .cs-admin-welcome .cs-workspace-collapse-toggle {
+    display:inline-flex !important;
+    visibility:visible !important;
+    opacity:1 !important;
+  }
+}
