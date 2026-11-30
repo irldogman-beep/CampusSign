@@ -1,0 +1,29 @@
+:root {
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* CampusSign design tokens */
+  --cs-color-canvas: #f7f7f8;
+  --cs-color-surface: #ffffff;
+  --cs-color-text: #202124;
+  --cs-color-muted: #858585;
+  --cs-color-border: #eeeeee;
+  --cs-color-accent: #e11d2e;
+  --cs-color-sidebar: #1c1c1c;
+  --cs-color-sidebar-hover: #2c2c2c;
+  --cs-color-sidebar-active: #3a3a3a;
+  --cs-color-sidebar-border: #383838;
+  --cs-space-1: 4px;
+  --cs-space-2: 8px;
+  --cs-space-3: 12px;
+  --cs-space-4: 16px;
+  --cs-space-5: 20px;
+  --cs-space-6: 24px;
+  --cs-radius-card: 14px;
+  --cs-radius-control: 9px;
+  --cs-shadow-card: 0 8px 24px rgb(0 0 0 / 5%);
+}
+.dark { color-scheme: dark; }

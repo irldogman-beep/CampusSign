@@ -6,6 +6,7 @@ import {
 import { supabase } from './supabase';
 import * as db from './db';
 import WorkspaceUxControls from './WorkspaceUxControls';
+import StudentSidebar from './StudentSidebar';
 const StudentResults = React.lazy(() => import('./StudentResults'));
 
 type Props = {
@@ -357,30 +358,21 @@ export default function StudentAccountPortal({ onClose, onEnroll, onTakeAttendan
              <div className="cs-workspace-layout-shell">
              <WorkspaceUxControls drawerId="student-workspace-navigation" label="Student workspace navigation" />
              <div className="cs-workspace-layout grid grid-cols-1 lg:grid-cols-[210px_minmax(0,1fr)] gap-4 lg:gap-6 items-start">
-               <aside className="cs-workspace-sidebar lg:sticky lg:top-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 sm:p-4 space-y-3">
-                 <div className="cs-student-sidebar-brand">
-                   <span className="cs-student-sidebar-mark"><GraduationCap className="w-5 h-5" /></span>
-                   <div><strong>Student portal</strong><span>ACADEMIC SERVICES</span></div>
-                 </div>
-             <nav aria-label="Student dashboard sections" className="cs-student-nav grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-2">
-               {([
-                 ['courses','Courses',BookOpen,courses.length],
-                 ['attempts','Course attempts',ClipboardList,(dashboard?.course_attempts || []).length],
-                 ['results','Results',GraduationCap,null],
-                 ['attendance','Attendance',CalendarDays,attendance.length],
-                 ['requests','Course requests',ClipboardList,enrollmentRequests.length],
-                 ['inbox','Inbox',Bell,unreadCount],
-                 ['profile','Profile',UserRound,null],
-               ] as const).map(([key,label,Icon,count]) => (
-                 <button key={key} type="button" onClick={()=>setActiveSection(key)} aria-current={activeSection===key ? "page" : undefined} aria-pressed={activeSection===key}
-                   className={`cs-student-nav-button inline-flex items-center gap-3 shrink-0 rounded-lg px-3 py-3 text-xs font-semibold transition-colors ${activeSection===key?'is-active':''}`}>
-                   <Icon className="w-[17px] h-[17px] shrink-0"/>
-                   <span className="flex-1 text-left">{label}</span>
-                   {count!==null&&<span className="cs-student-nav-count">{count}</span>}
-                 </button>
-               ))}
-             </nav>
-               </aside>
+               <StudentSidebar
+                 activeSection={activeSection}
+                 onNavigate={setActiveSection}
+                 counts={{
+                   courses: courses.length,
+                   attempts: (dashboard?.course_attempts || []).length,
+                   attendance: attendance.length,
+                   requests: enrollmentRequests.length,
+                   inbox: unreadCount,
+                 }}
+                 institutionName={String(branding?.institution_name || branding?.brand_name || 'CampusSign')}
+                 studentName={String(profile.full_name || 'Student')}
+                 signingOut={busy}
+                 onSignOut={signOut}
+               />
                <div className="cs-portal-content min-w-0 space-y-4">
              <div className="cs-student-page-titlebar">
                <div><p>STUDENT WORKSPACE <span>/</span> {({courses:'OVERVIEW',attempts:'COURSE ATTEMPTS',results:'RESULTS',attendance:'ATTENDANCE',requests:'ENROLMENT REQUESTS',inbox:'MESSAGES',profile:'PROFILE'} as Record<string,string>)[activeSection]}</p>

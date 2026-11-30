@@ -1,16 +1,10 @@
 @import "tailwindcss";
+@import "./styles/tokens.css";
 
 /* Dark mode follows the .dark class set by the app. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-:root {
-  color-scheme: light;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-.dark { color-scheme: dark; }
+
 html { scroll-behavior: smooth; }
 body { min-width: 320px; margin: 0; }
 button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
