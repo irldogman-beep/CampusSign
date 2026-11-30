@@ -365,7 +365,7 @@ export default function StudentAccountPortal({ onClose, onEnroll, onTakeAttendan
                activeSection={activeSection}
                onNavigate={(section) => { setActiveSection(section); setMobileSidebarOpen(false); }}
                counts={{ inbox: unreadCount, requests: enrollmentRequests.filter(r => r.status === 'pending').length }}
-               institutionName={String(branding?.institution_name || 'Student workspace')}
+               institutionName={String(branding?.institution_name && branding.institution_name !== branding?.brand_name ? branding.institution_name : 'Student workspace')}
                studentName={String(profile.full_name || 'Student')}
              />
              {mobileSidebarOpen && <button type="button" className="cs-student-sidebar-overlay" aria-label="Close student navigation" onClick={() => setMobileSidebarOpen(false)} />}
