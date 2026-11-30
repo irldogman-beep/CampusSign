@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   AlertTriangle, Bell, BookOpen, CalendarDays, CheckCircle2, Clock3, ClipboardList,
-  GraduationCap, Scan, LogOut, RefreshCw, ShieldCheck, Eye, EyeOff, Menu, X
+  GraduationCap, Scan, LogOut, RefreshCw, ShieldCheck, Eye, EyeOff
 } from 'lucide-react';
 import { supabase } from './supabase';
 import * as db from './db';
