@@ -1599,3 +1599,77 @@ body {
  .campus-app-shell .cs-student-page-titlebar { min-height:0; padding:3px 1px 11px; }
 }
 @media (max-width:520px) { .campus-app-shell .cs-student-page-user { display:none; } .campus-app-shell .cs-student-page-titlebar h2 { font-size:19px; } }
+
+
+/* Student dashboard accessibility and compact layout polish. */
+.campus-app-shell .cs-student-identity-panel,
+.campus-app-shell .cs-student-panel,
+.campus-app-shell .cs-student-cgpa {
+  background: var(--cs-color-surface);
+  border: 1px solid var(--cs-color-border);
+  box-shadow: var(--cs-shadow-card);
+}
+.campus-app-shell .cs-student-identity-panel { padding: 14px 16px; }
+.campus-app-shell .cs-student-panel { padding: 14px 16px; }
+.campus-app-shell .cs-student-cgpa { min-height: 0; padding: 14px 16px; }
+.campus-app-shell .cs-panel-kicker { color: #59636f; font-size: 12px; letter-spacing: .09em; }
+.campus-app-shell .cs-student-stats > div { min-height: 64px; padding: 9px; background: #f3f5f7; }
+.campus-app-shell .cs-student-stats span { color: #4b5563; font-size: 12px; line-height: 1.35; }
+.campus-app-shell .cs-student-stats strong { color: #202833; }
+.campus-app-shell .cs-student-stats > div.positive { background: #edf7f0; }
+.campus-app-shell .cs-student-stats > div.warning { background: #fff4e9; }
+.campus-app-shell .cs-student-panel-footer { font-size: 12px; }
+.campus-app-shell .cs-panel-heading > span,
+.campus-app-shell .cs-student-cgpa > span,
+.campus-app-shell .cs-student-cgpa small,
+.campus-app-shell .cs-student-chart-empty span,
+.campus-app-shell .cs-student-empty,
+.campus-app-shell .cs-student-inbox-card > div > span { font-size: 12px; }
+.campus-app-shell .cs-student-chart-empty { min-height: 76px; padding: 10px; border: 1px dashed var(--cs-color-border); border-radius: 9px; background: var(--cs-color-canvas); }
+.campus-app-shell .cs-student-empty { margin: 0; padding: 12px; border: 1px dashed var(--cs-color-border); border-radius: 9px; background: var(--cs-color-canvas); }
+.campus-app-shell .cs-student-chart-row > span,
+.campus-app-shell .cs-student-recent-row span { font-size: 11px; }
+.campus-app-shell .cs-student-primary-action { min-height: 44px; }
+.campus-app-shell .cs-cgpa-empty { margin-top: 8px; color: var(--cs-color-muted); font-size: 1rem; font-weight: 650; letter-spacing: 0; line-height: 1.35; }
+.campus-app-shell .cs-student-topbar { border-color: var(--cs-color-border); background: var(--cs-color-surface); color: var(--cs-color-text); }
+.campus-app-shell .cs-student-topbar-title p { color: #59636f; font-size: 12px; }
+.campus-app-shell .cs-student-topbar-title h2 { color: var(--cs-color-text); }
+.campus-app-shell .cs-student-menu-button { border-color: var(--cs-color-border); color: var(--cs-color-text); background: var(--cs-color-surface); }
+.campus-app-shell.dark .cs-student-identity-panel,
+.campus-app-shell.dark .cs-student-panel,
+.campus-app-shell.dark .cs-student-cgpa { background: var(--cs-color-surface); border-color: var(--cs-color-border); }
+.campus-app-shell.dark .cs-panel-kicker,
+.campus-app-shell.dark .cs-student-topbar-title p,
+.campus-app-shell.dark .cs-student-stats span { color: #c3cbd5; }
+.campus-app-shell.dark .cs-student-stats > div { background: #252c35; }
+.campus-app-shell.dark .cs-student-stats > div.positive { background: #193b2c; }
+.campus-app-shell.dark .cs-student-stats > div.warning { background: #423020; }
+.campus-app-shell.dark .cs-student-stats strong { color: #f3f6fa; }
+.campus-app-shell.dark .cs-student-stats .positive strong { color: #a8e5bf; }
+.campus-app-shell.dark .cs-student-stats .warning strong { color: #ffd0a2; }
+.campus-app-shell.dark .cs-student-chart-empty,
+.campus-app-shell.dark .cs-student-empty { background: #202731; border-color: #46515f; }
+.campus-app-shell.dark .cs-student-chart-empty span,
+.campus-app-shell.dark .cs-student-empty,
+.campus-app-shell.dark .cs-student-cgpa small { color: #c3cbd5; }
+.campus-app-shell.dark .cs-student-topbar { border-color: var(--cs-color-border); background: var(--cs-color-surface); }
+.campus-app-shell.dark .cs-student-topbar-title h2 { color: var(--cs-color-text); }
+.campus-app-shell .cs-student-topbar-signout-button:focus-visible,
+.campus-app-shell .cs-student-menu-button:focus-visible,
+.campus-app-shell .cs-student-signout-button:focus-visible { outline: 3px solid var(--cs-color-accent); outline-offset: 2px; }
+@media (max-width: 900px) {
+  .campus-app-shell .cs-student-overview-grid,
+  .campus-app-shell .cs-student-overview-grid.two { grid-template-columns: minmax(0, 1fr); }
+  .campus-app-shell .cs-student-sidebar { width: min(280px, calc(100vw - 48px)); min-width: 0; max-width: 280px; }
+  .campus-app-shell .cs-student-main-area { width: 100%; margin-left: 0; }
+  .campus-app-shell .cs-student-menu-button { display: inline-flex; width: 44px; min-width: 44px; min-height: 44px; }
+}
+@media (max-width: 640px) {
+  .campus-app-shell .cs-student-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .campus-app-shell .cs-student-identity-panel { padding: 12px; }
+  .campus-app-shell .cs-student-panel { padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .campus-app-shell .cs-student-sidebar,
+  .campus-app-shell .cs-student-sidebar__item { transition: none; }
+}
