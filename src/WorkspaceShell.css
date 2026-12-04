@@ -264,9 +264,9 @@
 .portal-nav-rail .portal-nav-item:hover { color: #fff !important; background: #30353d !important; }
 .portal-nav-rail .portal-nav-item.is-active {
   color: #fff !important;
-  background: #35414d !important;
-  border-color: #485665 !important;
-  box-shadow: inset 3px 0 0 #d4a84b !important;
+  background: var(--brand-primary) !important;
+  border-color: var(--brand-primary) !important;
+  box-shadow: inset 3px 0 0 var(--brand-accent) !important;
 }
 
 /* ---------- Mobile: drawer behaviour + top bar adjustments ---------- */
