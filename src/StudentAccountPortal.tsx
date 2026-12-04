@@ -14,7 +14,7 @@ type Props = {
   onTakeAttendance?: (profile: any) => void;
   branding?: any;
 };
-type StudentOverviewProps = { profile:any; courses:any[]; attendance:any[]; attempts:any[]; unreadCount:number; enrollmentRequestCount:number; onTakeAttendance?:()=>void; onOpenSection:(section:'attempts'|'results'|'attendance'|'requests'|'inbox')=>void; };
+type StudentOverviewProps = { profile:any; courses:any[]; attendance:any[]; attempts:any[]; unreadCount:number; enrollmentRequestCount:number; onTakeAttendance?:()=>void; onOpenSection:(section:'attempts'|'results'|'attendance'|'enrolments'|'inbox')=>void; };
 
 function StudentAcademicOverview({profile,courses,attendance,attempts,unreadCount,enrollmentRequestCount,onTakeAttendance,onOpenSection}:StudentOverviewProps) {
   const [transcript,setTranscript]=useState<any>(null);
@@ -41,7 +41,7 @@ function StudentAcademicOverview({profile,courses,attendance,attempts,unreadCoun
   const initials=String(profile.full_name||'Student').trim().split(/\s+/).slice(0,2).map((word:string)=>word[0]||'').join('').toUpperCase();
   return <div className="cs-student-dashboard-v2 space-y-4">
     <section className="cs-student-identity-panel"><div className="cs-student-avatar">{initials}</div><div className="min-w-0 flex-1"><p className="cs-panel-kicker">Student profile</p><h3>{profile.full_name}</h3><p>Matric no. {profile.student_id} · {profile.department||'Department not assigned'}</p><div className="cs-student-meta"><span>{profile.current_level||(profile.level?profile.level+' Level':'Level not assigned')}</span>{profile.admission_set&&<span>{profile.admission_set}</span>}<span className={profile.academic_status==='probation'?'is-warning':''}>{profile.academic_status==='probation'?'Academic probation':'Active student'}</span></div></div>{onTakeAttendance&&<button type="button" onClick={onTakeAttendance} className="cs-student-primary-action"><Scan className="w-4 h-4"/>Mark attendance</button>}</section>
-    <div className="cs-student-overview-grid"><section className="cs-student-panel"><div className="cs-panel-heading"><div><p className="cs-panel-kicker">Academic progress</p><h3>Your study record</h3></div><button onClick={()=>onOpenSection('attempts')}>View attempts →</button></div><div className="cs-student-stats"><div><span>Registered courses</span><strong>{courses.length}</strong></div><div className="positive"><span>Passed courses</span><strong>{passed===0?'–':passed}</strong></div><div className="warning"><span>Carryovers</span><strong>{carryovers===0?'–':carryovers}</strong></div><div><span>Course attempts</span><strong>{attempts.length===0?'–':attempts.length}</strong></div></div><div className="cs-student-panel-footer"><span>Course enrolment requests · {enrollmentRequestCount===0?'none yet':`${enrollmentRequestCount} pending`}</span><button onClick={()=>onOpenSection('requests')}>View requests →</button></div></section>
+    <div className="cs-student-overview-grid"><section className="cs-student-panel"><div className="cs-panel-heading"><div><p className="cs-panel-kicker">Academic progress</p><h3>Your study record</h3></div><button onClick={()=>onOpenSection('attempts')}>View attempts →</button></div><div className="cs-student-stats"><div><span>Registered courses</span><strong>{courses.length}</strong></div><div className="positive"><span>Passed courses</span><strong>{passed===0?'–':passed}</strong></div><div className="warning"><span>Carryovers</span><strong>{carryovers===0?'–':carryovers}</strong></div><div><span>Course attempts</span><strong>{attempts.length===0?'–':attempts.length}</strong></div></div><div className="cs-student-panel-footer"><span>Course enrolment requests · {enrollmentRequestCount===0?'none yet':`${enrollmentRequestCount} pending`}</span><button onClick={()=>onOpenSection('enrolments')}>View requests →</button></div></section>
     <section className="cs-student-cgpa"><p className="cs-panel-kicker">Current CGPA</p>{cgpa==null?<strong className="cs-cgpa-empty">Not available yet</strong>:<strong>{cgpa.toFixed(2)}</strong>}<span>{maxPoint>0?'Out of '+maxPoint.toFixed(2):'Cumulative Grade Point Average'}</span>{transcriptError?<small className="error">{transcriptError}</small>:cgpa==null?<small>CGPA appears when grade settings, course credits and published results are available.</small>:<small>{units.toFixed(1)} credit units counted</small>}<button onClick={()=>onOpenSection('results')}>View academic results →</button></section></div>
     <div className="cs-student-overview-grid two"><section className="cs-student-panel"><div className="cs-panel-heading"><div><p className="cs-panel-kicker">Performance</p><h3>Academic trend</h3></div><span>GPA by term</span></div>{!terms.length?<div className="cs-student-chart-empty"><p>No graded term results yet</p><span>Published grades will build your performance history here.</span></div>:<div className="cs-student-chart">{terms.map((term,index)=><div className="cs-student-chart-row" key={term.label+index}><span title={term.label}>{term.label}</span><div><i style={{width:Math.max(2,term.gpa/maxBar*100)+'%'}}/></div><strong>{term.gpa.toFixed(2)}</strong></div>)}</div>}</section>
     <section className="cs-student-panel"><div className="cs-panel-heading"><div><p className="cs-panel-kicker">Attendance</p><h3>Recent attendance history</h3></div><button onClick={()=>onOpenSection('attendance')}>View more →</button></div><div className="cs-student-attendance-count"><strong>{attendance.length}</strong><span>Recorded class check-ins</span></div>{!recent.length?<p className="cs-student-empty">No attendance records have been recorded yet.</p>:recent.map(row=><div className="cs-student-recent-row" key={row.id}><div><strong>{row.course}</strong><span>{new Date(row.created_at).toLocaleString()}</span></div><em>{row.status}</em></div>)}</section></div>
@@ -70,7 +70,7 @@ export default function StudentAccountPortal({ onClose, onEnroll, onTakeAttendan
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [expandedNotification, setExpandedNotification] = useState<string | null>(null);
-  const [activeSection, setActiveSection] = useState<'courses' | 'attempts' | 'results' | 'attendance' | 'requests' | 'inbox' | 'profile'>('courses');
+  const [activeSection, setActiveSection] = useState<'dashboard' | 'attendance' | 'results' | 'attempts' | 'enrolments' | 'inbox' | 'profile'>('dashboard');
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [attendanceCourseFilter, setAttendanceCourseFilter] = useState('');
   const [attendanceDateFilter, setAttendanceDateFilter] = useState('');
@@ -231,7 +231,7 @@ export default function StudentAccountPortal({ onClose, onEnroll, onTakeAttendan
   const applyApprovedReroll = async () => {
     if (!window.confirm('Apply the approved department change? Your old course enrolments and face registration will be cleared. Your attendance history will remain. You will need to select courses and register your face again.')) return;
     setBusy(true); setError(''); setNotice('');
-    try { await db.applyDepartmentReroll(); setActiveSection('courses'); setNotice('Department updated. Choose your new courses and complete face registration.'); await refresh(); }
+    try { await db.applyDepartmentReroll(); setActiveSection('dashboard'); setNotice('Department updated. Choose your new courses and complete face registration.'); await refresh(); }
     catch (e) { setError(db.friendly(e)); }
     finally { setBusy(false); }
   };
@@ -265,7 +265,7 @@ export default function StudentAccountPortal({ onClose, onEnroll, onTakeAttendan
       setDashboard(null);
       setNotifications([]);
       setRerollStatus(null);
-      setActiveSection('courses');
+      setActiveSection('dashboard');
       setExpandedNotification(null);
       setRerollDepartment('');
       setRerollReason('');
@@ -364,7 +364,7 @@ export default function StudentAccountPortal({ onClose, onEnroll, onTakeAttendan
                mobileOpen={mobileSidebarOpen}
                activeSection={activeSection}
                onNavigate={(section) => { setActiveSection(section); setMobileSidebarOpen(false); }}
-               counts={{ inbox: unreadCount, requests: enrollmentRequests.filter(r => r.status === 'pending').length }}
+               counts={{ inbox: unreadCount, enrolments: enrollmentRequests.filter(r => r.status === 'pending').length }}
                institutionName={String(branding?.institution_name && branding.institution_name !== branding?.brand_name ? branding.institution_name : 'Student workspace')}
                studentName={String(profile.full_name || 'Student')}
              />
@@ -377,7 +377,7 @@ export default function StudentAccountPortal({ onClose, onEnroll, onTakeAttendan
                    </button>
                    <div className="cs-student-topbar-title">
                      <p>{branding?.brand_name || 'CampusSign'}</p>
-                     <h2>{({courses:'My academic dashboard',attempts:'Course attempts & carryovers',results:'My results',attendance:'Attendance history',requests:'Course enrolment requests',inbox:'Messages & notifications',profile:'Student profile'} as Record<string,string>)[activeSection] || 'Student workspace'}</h2>
+                     <h2>{({dashboard:'My academic dashboard',attempts:'Course attempts & carryovers',results:'My results',attendance:'Attendance history',enrolments:'Course enrolment requests',inbox:'Messages & notifications',profile:'Student profile'} as Record<string,string>)[activeSection] || 'Student workspace'}</h2>
                    </div>
                  </div>
                  <div className="cs-student-topbar-actions">
@@ -390,8 +390,8 @@ export default function StudentAccountPortal({ onClose, onEnroll, onTakeAttendan
                <div className="cs-portal-content min-w-0 space-y-4">
                  {notice && <div role="status" className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 text-emerald-800 dark:text-emerald-200 text-xs">{notice}</div>}
                  {error && <div role="alert" className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-200 text-xs flex gap-2"><AlertTriangle className="w-4 h-4 shrink-0"/><span>{error}</span></div>}
-{activeSection==='courses' && <StudentAcademicOverview profile={profile} courses={courses} attendance={attendance} attempts={dashboard?.course_attempts || []} unreadCount={unreadCount} enrollmentRequestCount={enrollmentRequests.filter(r => r.status === 'pending').length} onTakeAttendance={()=>onTakeAttendance?.(profile)} onOpenSection={section=>setActiveSection(section)}/>}
-              {activeSection==='courses' && <section className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+{activeSection==='dashboard' && <StudentAcademicOverview profile={profile} courses={courses} attendance={attendance} attempts={dashboard?.course_attempts || []} unreadCount={unreadCount} enrollmentRequestCount={enrollmentRequests.filter(r => r.status === 'pending').length} onTakeAttendance={()=>onTakeAttendance?.(profile)} onOpenSection={section=>setActiveSection(section)}/>}
+              {activeSection==='dashboard' && <section className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
                  <h3 className="font-extrabold text-slate-900 dark:text-white">My courses</h3>
                  <button type="button" onClick={()=>onEnroll(profile,courses)} className="w-full sm:w-auto rounded-xl bg-emerald-900 text-amber-300 px-4 py-2.5 text-xs font-bold">{courses.length===0?'Choose courses':'Add a course'}</button>
@@ -417,7 +417,7 @@ export default function StudentAccountPortal({ onClose, onEnroll, onTakeAttendan
                  {expandedNotification===item.id&&<p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300 mt-3 whitespace-pre-wrap break-words">{item.message}</p>}
                </article>)}</div>}
              </section>}
-             {activeSection==='requests' && <section className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+             {activeSection==='enrolments' && <section className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
                <div className="mb-3"><h3 className="font-extrabold text-slate-900 dark:text-white">Course enrolment requests</h3><p className="mt-1 text-[11px] text-slate-500">See whether each lecturer has approved your course request.</p></div>
                {enrollmentRequests.length===0 ? <p className="py-8 text-center text-xs text-slate-500">You haven't requested any courses yet. Your lecturer's decision will appear here after you submit a request.</p> : <div className="space-y-2">{enrollmentRequests.map((request:any)=><article key={request.id} className="rounded-xl border border-slate-200 dark:border-slate-700 p-3 sm:p-4">
                  <div className="flex flex-wrap items-start justify-between gap-2"><div className="min-w-0"><p className="text-sm font-bold text-slate-900 dark:text-white break-words">{request.course}</p><p className="mt-1 text-[11px] text-slate-500">Lecturer: {request.lecturer_name}</p><p className="mt-1 text-[10px] text-slate-500">Submitted {new Date(request.created_at).toLocaleString()}</p></div>

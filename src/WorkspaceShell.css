@@ -1,0 +1,416 @@
+/* ==========================================================================
+   Workspace shell layout — shared by Student and Staff/Admin workspaces.
+   Covers the fixed desktop navigation rail, the mobile drawer with backdrop,
+   the workspace top bar and the portal content column.
+   ========================================================================== */
+
+/* ---------- Desktop layout: fixed left rail + offset main area ---------- */
+@media (min-width: 1024px) {
+  .cs-workspace-layout-shell {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* The student/admin sidebar becomes a fixed, full-height rail. */
+  .cs-student-sidebar.portal-nav-rail,
+  .cs-workspace-sidebar.portal-nav-rail {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    z-index: 1300 !important;
+    width: 250px !important;
+    min-width: 250px !important;
+    max-width: 250px !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: none !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    transform: none !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+
+  .cs-student-main-area {
+    display: block;
+    width: calc(100% - 250px) !important;
+    min-width: 0 !important;
+    min-height: 100vh;
+    margin-left: 250px !important;
+    padding: 0;
+    overflow-x: clip;
+  }
+
+  .portal-nav-backdrop {
+    display: none !important;
+  }
+}
+
+/* ---------- Portal content column ---------- */
+.cs-portal-content {
+  display: block;
+  width: 100%;
+  min-width: 0 !important;
+  padding: 22px 24px 32px;
+  overflow-x: clip;
+}
+
+/* ---------- Workspace top bar ---------- */
+.cs-student-topbar,
+.cs-workspace-topbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 72px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--cs-border);
+  background: var(--cs-surface);
+}
+
+.cs-student-topbar-left,
+.cs-student-topbar-actions,
+.cs-workspace-topbar-left,
+.cs-workspace-topbar-actions {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.cs-student-topbar-left,
+.cs-workspace-topbar-left { flex: 1 1 260px; }
+
+.cs-student-topbar-title,
+.cs-workspace-topbar-title { min-width: 0; }
+
+.cs-student-topbar-title p,
+.cs-workspace-topbar-title p {
+  margin: 0 0 4px;
+  color: var(--cs-ink-muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.cs-student-topbar-title h2,
+.cs-workspace-topbar-title h2 {
+  margin: 0;
+  color: var(--cs-ink);
+  font-size: clamp(16px, 1.8vw, 23px);
+  font-weight: 800;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.cs-student-topbar-actions,
+.cs-workspace-topbar-actions {
+  flex: 0 1 auto;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+/* Space tag and sign out button */
+.cs-student-space-tag,
+.cs-workspace-space-tag {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  padding: 0 11px;
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-full);
+  color: var(--cs-ink-muted);
+  background: var(--cs-surface-subtle);
+  font-size: 10px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.cs-student-signout-button,
+.cs-workspace-signout-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 13px;
+  border: 1px solid #f0d9db;
+  border-radius: var(--cs-radius-md);
+  color: #b42332;
+  background: #fff7f7;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.cs-student-signout-button:disabled,
+.cs-workspace-signout-button:disabled { opacity: .55; }
+
+/* Hamburger menu button (mobile only) */
+.cs-student-menu-button,
+.cs-workspace-menu-button {
+  display: none;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-md);
+  color: var(--cs-ink);
+  background: var(--cs-surface);
+  cursor: pointer;
+}
+
+.cs-student-menu-button:focus-visible,
+.cs-student-signout-button:focus-visible,
+.cs-workspace-menu-button:focus-visible,
+.cs-workspace-signout-button:focus-visible {
+  outline: 3px solid rgb(225 29 46 / 35%);
+  outline-offset: 2px;
+}
+
+/* Sidebar overlay/backdrop */
+.cs-student-sidebar-overlay,
+.portal-nav-backdrop {
+  display: none;
+}
+
+/* ---------- Sidebar navigation internals ---------- */
+.cs-student-sidebar .portal-nav-navigation,
+.cs-workspace-sidebar .portal-nav-navigation {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 16px;
+  margin: 16px 0 12px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #555 #242424;
+}
+
+.cs-student-sidebar .portal-nav-navigation::-webkit-scrollbar,
+.cs-workspace-sidebar .portal-nav-navigation::-webkit-scrollbar { width: 5px; }
+.cs-student-sidebar .portal-nav-navigation::-webkit-scrollbar-track,
+.cs-workspace-sidebar .portal-nav-navigation::-webkit-scrollbar-track { background: #242424; }
+.cs-student-sidebar .portal-nav-navigation::-webkit-scrollbar-thumb,
+.cs-workspace-sidebar .portal-nav-navigation::-webkit-scrollbar-thumb { border-radius: 8px; background: #555; }
+
+.portal-nav-brand-copy,
+.portal-nav-identity-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.portal-nav-eyebrow { color: #cbd5e1; font-size: 11px; }
+
+.portal-nav-brand-copy strong {
+  overflow: hidden;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.portal-nav-identity-copy strong {
+  overflow: hidden;
+  color: #f1f5f9;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.portal-nav-identity-copy span {
+  margin-top: 2px;
+  color: #cbd5e1;
+  font-size: 11px;
+}
+
+.portal-nav-count {
+  color: #ddd;
+  background: var(--cs-sidebar-border);
+}
+
+/* Sidebar rail background tokens (dark institutional rail) */
+.portal-nav-rail {
+  --cs-sidebar: #202328;
+  background: #202328 !important;
+  color: #f5f5f5;
+  box-shadow: 0 8px 24px rgb(20 25 32 / 10%) !important;
+  padding: 15px 11px !important;
+}
+
+.portal-nav-rail .portal-nav-group-title { color: #8f96a2 !important; }
+.portal-nav-rail .portal-nav-item { color: #b9c0c9 !important; }
+.portal-nav-rail .portal-nav-item:hover { color: #fff !important; background: #30353d !important; }
+.portal-nav-rail .portal-nav-item.is-active {
+  color: #fff !important;
+  background: #35414d !important;
+  border-color: #485665 !important;
+  box-shadow: inset 3px 0 0 #d4a84b !important;
+}
+
+/* ---------- Mobile: drawer behaviour + top bar adjustments ---------- */
+@media (max-width: 1023px) {
+  .cs-student-main-area {
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+
+  .cs-student-sidebar.portal-nav-rail,
+  .cs-workspace-sidebar.portal-nav-rail {
+    width: min(256px, calc(100vw - 48px)) !important;
+    min-width: 0 !important;
+    max-width: 256px !important;
+    padding-top: calc(15px + env(safe-area-inset-top)) !important;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom)) !important;
+    transform: translateX(-105%) !important;
+    transition: transform 180ms ease, visibility 180ms ease;
+    box-shadow: 12px 0 32px rgb(0 0 0 / 22%) !important;
+  }
+
+  .cs-student-sidebar.portal-nav-rail.is-open,
+  .cs-workspace-sidebar.portal-nav-rail.is-open {
+    transform: translateX(0) !important;
+  }
+
+  .cs-student-sidebar.portal-nav-rail:not(.is-open),
+  .cs-workspace-sidebar.portal-nav-rail:not(.is-open) {
+    visibility: hidden;
+  }
+
+  .cs-student-menu-button,
+  .cs-workspace-menu-button {
+    display: inline-flex;
+    flex: 0 0 44px;
+  }
+
+  .cs-student-sidebar-overlay,
+  .portal-nav-backdrop.is-visible,
+  .cs-student-sidebar-overlay.is-visible {
+    position: fixed;
+    inset: 0;
+    z-index: 1290;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    background: rgb(12 15 20 / 58%);
+  }
+
+  .cs-student-topbar,
+  .cs-workspace-topbar {
+    padding-top: calc(10px + env(safe-area-inset-top));
+    padding-right: max(14px, env(safe-area-inset-right));
+    padding-left: max(14px, env(safe-area-inset-left));
+  }
+
+  .cs-portal-content {
+    padding: 18px max(14px, env(safe-area-inset-right)) calc(26px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  }
+}
+
+@media (max-width: 640px) {
+  .cs-student-topbar-actions,
+  .cs-workspace-topbar-actions { gap: 7px; }
+  .cs-student-topbar-title h2,
+  .cs-workspace-topbar-title h2 { font-size: 17px; }
+}
+
+body:has(.cs-student-sidebar.is-open),
+body:has(.cs-workspace-sidebar.is-open) { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-student-sidebar.portal-nav-rail,
+  .cs-workspace-sidebar.portal-nav-rail { transition: none; }
+}
+
+/* ---------- Collapse support (desktop, optional) ---------- */
+.portal-nav-rail--compact {
+  width: 72px !important;
+  min-width: 72px !important;
+  max-width: 72px !important;
+}
+
+.portal-nav-rail--compact .portal-nav-label,
+.portal-nav-rail--compact .portal-nav-brand-copy,
+.portal-nav-rail--compact .portal-nav-group-title,
+.portal-nav-rail--compact .portal-nav-identity-copy {
+  display: none;
+}
+
+.portal-nav-rail--compact .portal-nav-item {
+  justify-content: center;
+  padding-inline: 4px;
+}
+
+.portal-nav-rail--compact .portal-nav-count {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  transform: scale(.85);
+}
+
+.portal-nav-rail--compact .portal-nav-item {
+  position: relative;
+}
+
+/* ---------- Student dashboard responsive grid helpers ---------- */
+.cs-student-dashboard-v2,
+.cs-student-dashboard-v2 > *,
+.cs-student-overview-grid,
+.cs-student-overview-grid > *,
+.cs-student-identity-panel,
+.cs-student-identity-panel > *,
+.cs-student-panel,
+.cs-student-cgpa {
+  min-width: 0;
+}
+
+.cs-student-overview-grid {
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, .85fr);
+}
+.cs-student-overview-grid.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 1023px) {
+  .cs-student-overview-grid,
+  .cs-student-overview-grid.two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.cs-student-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 640px) {
+  .cs-student-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Min-width safety for grid/flex children inside the main area */
+.cs-student-main-area .grid > *,
+.cs-student-main-area .flex > * {
+  min-width: 0;
+}
